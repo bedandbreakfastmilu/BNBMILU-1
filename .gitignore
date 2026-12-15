@@ -2,3 +2,5 @@
 brand.html
 assets/logo-originale.jpg
 .DS_Store
+.vercel
+.env*

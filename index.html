@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Anteprima: fuori dai motori di ricerca fino al lancio. Al lancio togliere questa riga e robots.txt -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0C0A">
+<title>B&amp;B Milù · Sant'Egidio del Monte Albino</title>
+<meta name="description" content="B&B Milù: quattro camere curate tra Pompei e la Costiera Amalfitana. Suite con idromassaggio, colazione inclusa, parcheggio privato gratuito. Prenota direttamente con conferma immediata.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230E0C0A'/%3E%3Cg transform='translate(0 6)' fill='none' stroke='%23C9A45C' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 20 6.5 8l7.5 6.5L20 5l6 9.5L33.5 8 32 20Z'/%3E%3Cpath d='M8.5 24h23'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/tour/carte/suite.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/tour/carte/corallo.jpg">
+<link rel="preload" as="image" href="assets/tour/carte/smeraldo.jpg">
+<script>/* l'animazione d'apertura parte una volta per sessione, mai con movimento ridotto o con un link interno */
+try{var f=/[?&]intro\b/.test(location.search);if((f||(!sessionStorage.getItem('miluIntro')&&!location.hash))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-play')}catch(e){}/* index.html?intro: la fa ripartire sempre (prove, registrazione del reel) */</script>
+<!-- caratteri non bloccanti: la pagina compare subito con Bodoni 72 / Avenir Next, poi passa a Bodoni Moda / Jost -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300..600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300..600&display=swap"></noscript>
+<style>
+/* ───────────────────────── Tokens ───────────────────────── */
+:root{
+  --ink:#0E0C0A;          /* nero caldo */
+  --scene:#1C1916;        /* sfondo delle viste del modello 3D */
+  --ink-2:#171411;        /* superficie su nero */
+  --ink-3:#231F1B;
+  --gold:#C9A45C;         /* oro antico, piatto: niente gradienti */
+  --gold-hi:#E6CF9E;      /* luce sull'oro */
+  --gold-deep:#8A6A2F;    /* oro leggibile su carta (AA) */
+  --paper:#F7F1E8;        /* avorio */
+  --cipria:#EFDCCD;       /* il colore delle pareti */
+  --text-on-ink:#F3ECE2;
+  --muted-on-ink:#A99E90;
+  --text-on-paper:#231E19;
+  --muted-on-paper:#6E645A;
+  --line-on-ink:rgba(201,164,92,.22);
+  --line-on-paper:rgba(35,30,25,.12);
+
+  --serif:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans:"Jost", "Avenir Next", system-ui, sans-serif;
+
+  --gutter:1.25rem;
+  --radius:1.125rem;
+  --radius-lg:1.75rem;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --bar-h:4.75rem;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-padding-bottom:calc(var(--bar-h) + 1.5rem + var(--safe-b))}
+html.locked, html.locked body{overflow:hidden}
+body{margin:0;background:var(--ink);color:var(--text-on-ink);font:400 1.0625rem/1.55 var(--sans);letter-spacing:.005em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Tipografia: tracking e interlinea per taglia (mai un valore unico) */
+.display{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(2.6rem,11.5vw,3.6rem);line-height:1.02;letter-spacing:-.022em;margin:0}
+.h2{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(2rem,8.6vw,2.6rem);line-height:1.06;letter-spacing:-.016em;margin:0}
+.h3{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:1.55rem;line-height:1.1;letter-spacing:-.01em;margin:0}
+.eyebrow{font:500 .72rem/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.lede{font-size:1.0625rem;line-height:1.55;color:var(--muted-on-ink);margin:0}
+.paper .lede,.cipria .lede{color:var(--muted-on-paper)}
+.paper .eyebrow,.cipria .eyebrow{color:var(--gold-deep)}
+em.gold{font-style:italic;color:var(--gold)}
+.paper em.gold,.cipria em.gold{color:var(--gold-deep)}
+
+/* Pulsanti: feedback alla pressione, non al rilascio */
+.pressable{transition:transform 120ms ease-out, background-color 200ms ease, opacity 200ms ease;transform-origin:center}
+.pressable.is-pressed{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 1.5rem;border-radius:999px;font:500 1rem/1 var(--sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.btn--gold{background:var(--gold);color:#17120A}
+.btn--gold:hover{background:var(--gold-hi)}
+.btn--ghost{border:1px solid rgba(243,236,226,.35);color:var(--text-on-ink);background:rgba(14,12,10,.18)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+/* ───────────────────────── Marchio ───────────────────────── */
+.wordmark{display:inline-flex;flex-direction:column;align-items:center;gap:.2em;color:var(--gold);text-decoration:none;line-height:1}
+.wordmark .crown{width:1.5em;height:1.05em}
+.wordmark .name{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:1em;letter-spacing:.02em}
+.wordmark .u{position:relative;display:inline-block}
+/* l'accento grave di "ù" diventa un piccolo gioiello obliquo */
+.wordmark .u::after{content:"";position:absolute;left:44%;top:-.2em;width:.13em;height:.3em;background:currentColor;clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);transform:translateX(-50%) rotate(-40deg);transform-origin:50% 100%}
+.wordmark .sub{font:500 .26em/1 var(--sans);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;opacity:.9}
+.wordmark--row{flex-direction:row;gap:.4em;align-items:center}
+.wordmark--row .crown{width:1.15em;height:.8em;margin-top:-.15em}
+
+/* ───────────────────────── Barra superiore (materiale) ───────────────────────── */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + .6rem) var(--gutter) .6rem}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,12,10,.62);-webkit-backdrop-filter:blur(var(--tb-blur,0px)) saturate(160%);backdrop-filter:blur(var(--tb-blur,0px)) saturate(160%);opacity:var(--tb-mat,0);transform:scale(var(--tb-scale,1.02));transform-origin:top center}
+/* scroll edge: sfumatura invece di una riga dura */
+.topbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:1.25rem;background:linear-gradient(rgba(14,12,10,.55),rgba(14,12,10,0));opacity:var(--tb-mat,0);pointer-events:none}
+.topbar .wordmark{font-size:1.45rem;opacity:var(--tb-mark,1)}
+.topbar .wordmark:focus-visible{opacity:1}
+.topbar{pointer-events:none}   /* la fascia vuota della barra non ruba i tocchi a ciò che sta sotto */
+.topbar > *{pointer-events:auto}
+.topbar__actions{display:flex;align-items:center;gap:.35rem}
+.chip-btn{min-height:2.5rem;min-width:2.5rem;padding:0 .8rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:500 .8rem/1 var(--sans);letter-spacing:.12em;color:var(--text-on-ink);background:rgba(243,236,226,.08);border:1px solid rgba(243,236,226,.14)}
+.chip-btn svg{width:1.1rem;height:1.1rem}
+
+/* Menu: popover ancorato al pulsante che lo apre */
+.menu{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 3.6rem);right:var(--gutter);width:min(16rem,calc(100vw - 2*var(--gutter)));padding:.5rem;border-radius:1.25rem;background:rgba(23,20,17,.88);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border:1px solid rgba(201,164,92,.18);box-shadow:0 24px 60px rgba(0,0,0,.45);transform-origin:calc(100% - 1.25rem) -.5rem;opacity:0;pointer-events:none;visibility:hidden}
+.menu.is-open{pointer-events:auto}
+.menu a{display:flex;align-items:center;justify-content:space-between;padding:.85rem .9rem;border-radius:.8rem;text-decoration:none;font-size:1.02rem;letter-spacing:.01em}
+.menu a:active{background:rgba(243,236,226,.07)}
+.menu a span{color:var(--muted-on-ink);font-size:.8rem}
+.menu hr{border:0;border-top:1px solid var(--line-on-ink);margin:.35rem .6rem}
+
+/* ───────────────────────── Pagina (arretra sotto i fogli) ───────────────────────── */
+#page{background:var(--ink)}
+#page.is-back{will-change:transform}
+
+/* ───────────────────────── Apertura: logo, le 4 camere, poi il modello 3D della camera scelta ───────────────────────── */
+.intro{position:relative;height:100svh;background:var(--scene)}
+.intro__stage{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip;isolation:isolate;background:var(--scene)}
+.intro__stage:focus{outline:none}
+.intro.is-room .intro__stage{touch-action:pan-y pinch-zoom}
+.intro__stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(14,12,10,.55) 0,rgba(14,12,10,0) 9rem,rgba(14,12,10,0) 55%,rgba(14,12,10,.5) 100%)}
+/* la camera in 3D: si gira a 360° e si avvicina; mentre il modello arriva si vede la sua immagine */
+.r3d{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;background:radial-gradient(120% 70% at 50% 40%, #2a2118 0%, #15110d 62%, var(--ink) 100%);transition:opacity 420ms ease, visibility 0s linear 420ms}
+.intro.is-room .r3d{opacity:1;visibility:visible;transition:opacity 260ms ease, visibility 0s}
+.r3d__poster{position:absolute;left:var(--pl,0);top:var(--pt,5rem);width:var(--pw,100%);height:var(--ph,60%);object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;transition:opacity 500ms ease}
+.r3d__canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;outline:none;cursor:grab;-webkit-tap-highlight-color:transparent;transition:opacity 600ms ease}
+.r3d__canvas:active{cursor:grabbing}
+.r3d__canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+.r3d.is-live .r3d__canvas{opacity:1}
+.r3d:not(.is-live) .r3d__canvas{pointer-events:none}   /* finché il modello non è in vista, niente gesti né comandi */
+.r3d.is-wait .r3d__poster{opacity:0;transition:none}     /* la nuova immagine non è ancora pronta: niente camera di prima */
+.r3d.is-live .r3d__poster{opacity:0}
+.r3d.is-static .r3d__canvas{display:none}
+.r3d__load{position:absolute;left:50%;top:calc(var(--r3d-top,5rem) + var(--r3d-h,60%) / 2);width:2.6rem;height:2.6rem;margin:-1.3rem 0 0 -1.3rem;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 300ms ease;
+  background:conic-gradient(var(--gold) 0 26%, rgba(243,236,226,.18) 0);animation:r3spin 900ms linear infinite;-webkit-mask:radial-gradient(circle, transparent 56%, #000 58%);mask:radial-gradient(circle, transparent 56%, #000 58%)}
+.r3d.is-loading .r3d__load{opacity:1}
+@keyframes r3spin{to{transform:rotate(1turn)}}
+.r3d__hint{position:absolute;left:0;right:0;top:calc(var(--r3d-top,5rem) + var(--r3d-h,60%) - 2rem);margin:0;text-align:center;font-size:.76rem;letter-spacing:.04em;color:rgba(243,236,226,.9);text-shadow:0 1px 8px rgba(0,0,0,.85);pointer-events:none;
+  opacity:0;transform:translate3d(0,.4rem,0);transition:opacity 400ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)}
+.r3d.is-hint .r3d__hint{opacity:1;transform:none}
+.r3d.is-tight .r3d__hint{display:none}
+.tag3d{pointer-events:none}
+/* comandi del modello: per chi non trascina (anche da tastiera) */
+.r3d-ctrl{position:absolute;left:0;right:0;top:-3.55rem;margin-inline:auto;width:max-content;display:flex;gap:.15rem;padding:.2rem;border-radius:999px;background:rgba(14,12,10,.66);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(201,164,92,.45);box-shadow:0 10px 30px rgba(0,0,0,.42)}
+.r3d-ctrl button{display:grid;place-items:center;width:2.45rem;height:2.45rem;padding:0;border:0;border-radius:50%;background:none;color:var(--gold-hi);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.r3d-ctrl svg{width:1.15rem;height:1.15rem}
+.r3d-ctrl [data-r3="right"] svg{transform:scaleX(-1)}
+.r3d-ctrl button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@media (hover: hover){ .r3d-ctrl button:hover{background:rgba(201,164,92,.16)} }
+.r3d.is-static ~ .room-panel .r3d-ctrl{display:none}
+.intro__probe{position:absolute;left:0;bottom:0;width:1px;height:var(--safe-b);visibility:hidden;pointer-events:none}
+.tag3d{position:absolute;z-index:6;left:var(--gutter);top:calc(env(safe-area-inset-top,0px) + 4.3rem);padding:.32rem .6rem;border-radius:999px;font-size:.7rem;line-height:1.2;letter-spacing:.03em;color:rgba(243,236,226,.9);background:rgba(14,12,10,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(243,236,226,.12)}
+.intro__panel{position:absolute;z-index:7;left:max(.85rem, env(safe-area-inset-left,0px));right:max(.85rem, env(safe-area-inset-right,0px));bottom:calc(1rem + var(--safe-b));padding:1.1rem 1.1rem 1.1rem 1.25rem;border-radius:1.9rem;background:rgba(23,20,17,.74);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(201,164,92,.2);box-shadow:inset 0 1px 0 rgba(230,207,158,.12),0 18px 40px rgba(0,0,0,.4);will-change:opacity,transform}
+.intro__top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.intro__top .eyebrow{display:block;color:var(--gold-hi)}
+.intro__top p{margin:.45rem 0 0;font-size:.92rem;line-height:1.45;color:rgba(243,236,226,.86)}
+.intro__panel .wordmark{flex:none;font-size:1.9rem}
+.intro__panel .wordmark .name{white-space:nowrap}
+.intro__facts{display:flex;flex-wrap:wrap;gap:.35rem .95rem;margin:.9rem 0 1rem;padding:0;list-style:none;font-size:.82rem;color:rgba(243,236,226,.84)}
+.intro__facts li{display:flex;align-items:center;gap:.35rem}
+.intro__facts svg{width:.9rem;height:.9rem;color:var(--gold)}
+.intro__panel .btn{width:100%}
+.intro__cue{position:absolute;left:50%;top:-2.6rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.1rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,236,226,.82);pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.intro__cue svg{width:1rem;height:1rem;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
+
+/* le 4 camere: caselle con la foto vera che scorrono piano da sinistra a destra, come su un anello */
+/* sfondo: il logo Milù con "Milù Apartments", poi la scelta della camera o la verifica della disponibilità */
+.intro .intro__stage{background:radial-gradient(140% 62% at 50% 24%, #2c2318 0%, #17120e 52%, var(--ink) 100%)}
+.intro__bottom{position:absolute;z-index:7;inset:0;padding:calc(env(safe-area-inset-top,0px) + 4.2rem) 0 calc(1rem + var(--safe-b));display:flex;flex-direction:column;justify-content:center;gap:1rem;
+  transition:opacity 380ms ease, transform 520ms cubic-bezier(.2,.8,.2,1), visibility 0s}
+.intro__panel.intro__brand{position:relative;left:auto;right:auto;bottom:auto;margin:0 auto .4rem;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center}
+.intro__brand .wordmark{font-size:clamp(3.4rem, 18vw, 5.2rem)}
+.intro__brand-sub{margin:.7rem 0 0;padding-left:.42em;font:500 .74rem/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold-hi)}
+.intro__title{margin:0;text-align:center;font:500 1.55rem/1.1 var(--serif);letter-spacing:-.01em;color:var(--text-on-ink)}
+.intro__or{display:flex;align-items:center;gap:.8rem;margin:-.2rem 2.5rem 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,236,226,.62)}
+.intro__or::before,.intro__or::after{content:"";flex:1;height:1px;background:rgba(201,164,92,.3)}
+.intro__cta{align-self:center;width:min(20rem, calc(100% - 2.5rem))}
+.intro .tag3d{opacity:0;visibility:hidden;transition:opacity 300ms ease, visibility 0s linear 300ms}
+.intro.is-room .tag3d{opacity:1;visibility:visible;transition:opacity 300ms ease, visibility 0s}
+.rcar{--card-w:min(44vw, 12rem);--card-h:calc(var(--card-w) * 1.32);position:relative;height:var(--card-h);perspective:1000px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;
+  opacity:0;transition:opacity 700ms ease}
+.intro.is-ready .rcar{opacity:1}
+.rcar.is-drag{cursor:grabbing}
+.rcar__track{position:absolute;inset:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d;pointer-events:none}   /* nello spazio 3D il binario coprirebbe le caselle al tocco */
+.rcar__item{pointer-events:auto}
+.rcar__item{position:absolute;left:50%;top:0;width:var(--card-w);height:var(--card-h);margin-left:calc(var(--card-w) / -2);will-change:transform,opacity;transform:translate3d(-200vw,0,0)}
+.rcard{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:1.35rem;overflow:hidden;background:var(--ink-2);color:var(--text-on-ink);text-align:left;cursor:pointer;
+  box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(201,164,92,.22) inset;-webkit-tap-highlight-color:transparent;transition:transform 180ms ease-out}
+.rcard__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.rcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,0) 28%,rgba(14,12,10,.74) 60%,rgba(14,12,10,.92) 100%);pointer-events:none}
+.rcard__body{position:absolute;z-index:1;left:.9rem;right:.9rem;bottom:.85rem;display:flex;flex-direction:column;gap:.22rem;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.rcard__tag{font:500 .64rem/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.rcard__name{font:500 1.45rem/1.05 var(--serif);letter-spacing:-.01em}
+.rcard__price{font-size:.8rem;color:rgba(243,236,226,.88)}
+.rcard:active{transform:scale(.97)}
+.rcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rcar__hint{margin:-.35rem 0 0;text-align:center;font-size:.72rem;letter-spacing:.06em;color:rgba(243,236,226,.7);pointer-events:none}
+/* frecce e pausa del carosello: per chi non trascina, e per fermare lo scorrimento */
+.rcar__ctrl{display:flex;justify-content:center;gap:.7rem;margin-top:-.3rem;opacity:0;transition:opacity 700ms ease}
+.intro.is-ready .rcar__ctrl{opacity:1}
+.rcar__btn{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;border:1px solid rgba(201,164,92,.38);background:rgba(243,236,226,.04);color:var(--gold-hi);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 200ms ease, border-color 200ms ease}
+.rcar__btn svg{width:1.05rem;height:1.05rem}
+@media (hover: hover){ .rcar__btn:hover{background:rgba(201,164,92,.14);border-color:rgba(201,164,92,.6)} }
+.rcar__btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rcar__btn .i-play,.rcar__btn[aria-pressed="true"] .i-pause{display:none}
+.rcar__btn[aria-pressed="true"] .i-play{display:block}
+/* schermi bassi: il riquadro si stringe, così la casa resta visibile sopra le caselle */
+@media (max-height: 740px){
+  .intro__bottom{gap:.7rem}
+  .intro__brand .wordmark{font-size:clamp(2.6rem, 13vw, 3.6rem)}
+  .intro__brand-sub{margin-top:.5rem}
+  .intro__title{font-size:1.3rem}
+  .rcar{--card-w:min(40vw, 10.5rem)}
+  .rcar__hint{display:none}
+  .rcar__ctrl{margin-top:-.1rem}
+  .rcar__btn{width:2.25rem;height:2.25rem}
+}
+@media (max-height: 600px){
+  .intro__bottom{padding-top:calc(env(safe-area-inset-top,0px) + 3.6rem);gap:.55rem}
+  .intro__brand .wordmark{font-size:2.3rem}
+  .intro__or{display:none}
+  .rcar{--card-w:min(34vw, 8.5rem)}
+  .rcar__ctrl{gap:.5rem}
+  .rcard__body{left:.7rem;right:.6rem;bottom:.7rem}
+  .rcard__name{font-size:1.22rem}
+  .rcard__price{font-size:.72rem}
+  /* camera in 3D: pannello più basso, così il modello ha più spazio */
+  .intro .room-panel{padding-top:.6rem;padding-bottom:.85rem}
+  .intro .room-panel__head .eyebrow,.intro .room-panel__specs,.intro .room-panel__price small{display:none}
+  .intro .room-panel__name{font-size:1.55rem}
+  .intro .room-panel__actions{margin-top:.6rem}
+  .intro .room-panel__nav{margin-top:calc(.6rem - 4px)}
+}
+@media (max-height: 520px){   /* telefono in orizzontale: tutto più compatto, le caselle seguono l'altezza */
+  .intro__bottom{padding-top:calc(env(safe-area-inset-top,0px) + .8rem);gap:.4rem}
+  .intro__brand .wordmark{font-size:1.9rem}
+  .intro__brand-sub{margin-top:.25rem;font-size:.6rem}
+  .intro__title{font-size:1.05rem}
+  .rcar{--card-w:min(30vw, 8rem, 26svh)}
+  .rcard__tag{display:none}
+  .rcar__ctrl{margin-top:0}
+  .rcar__btn{width:2rem;height:2rem}
+  .intro__or{display:none}
+  .intro__cta{min-height:2.6rem}
+}
+
+/* pannelli: quello della casa lascia il posto a quello della camera */
+.intro.is-room .intro__bottom{opacity:0;visibility:hidden;transform:translate3d(0,1.5rem,0);transition:opacity 220ms ease, transform 300ms ease, visibility 0s linear 300ms}
+.room-panel{position:absolute;z-index:7;left:max(.85rem, env(safe-area-inset-left,0px));right:max(.85rem, env(safe-area-inset-right,0px));bottom:calc(1rem + var(--safe-b));padding:.85rem 1.1rem 1.1rem 1.25rem;border-radius:1.9rem;background:rgba(23,20,17,.78);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(201,164,92,.2);box-shadow:0 18px 50px rgba(0,0,0,.45);color:var(--text-on-ink);
+  opacity:0;visibility:hidden;transform:translate3d(0,1.5rem,0);transition:opacity 200ms ease, transform 280ms ease, visibility 0s linear 280ms}
+.intro.is-room .room-panel{opacity:1;visibility:visible;transform:none;transition:opacity 420ms ease 380ms, transform 620ms cubic-bezier(.2,.8,.2,1) 380ms, visibility 0s}
+.room-panel__back{display:inline-flex;align-items:center;gap:.15rem;min-height:2.75rem;margin:-.4rem 0 0 -.4rem;padding:0 .4rem;border:0;background:none;color:var(--gold-hi);font:500 .86rem/1 var(--sans);cursor:pointer}
+.room-panel__back svg{width:1rem;height:1rem;transform:rotate(180deg)}
+.room-panel__head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.room-panel__head .eyebrow{display:block;color:var(--gold-hi)}
+.room-panel__name{margin:.3rem 0 0;font:500 1.85rem/1.05 var(--serif);letter-spacing:-.01em;outline:none}
+.room-panel__price{margin:0;text-align:right;flex:none;max-width:7.5rem}
+.room-panel__price b{display:block;white-space:nowrap;font:500 1.15rem/1.1 var(--serif);color:var(--gold-hi)}
+.room-panel__price small{font-size:.75rem;color:var(--muted-on-ink)}
+.room-panel__specs{margin:.5rem 0 .85rem;font-size:.84rem;line-height:1.45;color:rgba(243,236,226,.84)}
+.room-panel__actions{display:flex;gap:.6rem}
+.room-panel__actions .btn{flex:1 1 0;min-width:0}
+.room-panel__nav{display:flex;gap:.35rem;margin:calc(.8rem - 4px) -4px -4px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.room-panel__nav::-webkit-scrollbar{display:none}
+.room-panel__nav button{flex:1 0 auto;min-height:2.75rem;padding:0 .8rem;border-radius:999px;border:1px solid rgba(243,236,226,.14);background:rgba(243,236,226,.05);color:rgba(243,236,226,.84);font:500 .8rem/1 var(--sans);cursor:pointer;transition:background-color 200ms ease, color 200ms ease}
+.room-panel__nav button[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.room-panel__nav button:focus-visible,.room-panel__back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* logo d'apertura: si disegna in oro, poi vola al suo posto nel pannello */
+.splash{display:none}
+.intro-play .splash{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--ink);transition:background-color 650ms ease;animation:failHide 0s linear 5s forwards}
+.intro-play.intro-fly .splash{background-color:rgba(14,12,10,0)}
+.splash .wordmark{font-size:3.6rem;transform-origin:50% 50%}
+.splash .crown{overflow:visible}
+.splash .crown path{stroke-dasharray:110;stroke-dashoffset:110;animation:draw 1000ms cubic-bezier(.45,0,.2,1) 120ms forwards}
+.splash .crown circle{opacity:0;animation:fadeIn 420ms ease 760ms forwards}
+.splash .name{opacity:0;animation:rise 700ms cubic-bezier(.2,.7,.2,1) 420ms forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes failHide{to{visibility:hidden;opacity:0}}
+@keyframes failShow{to{opacity:1;visibility:visible}}
+.intro-play #ilRoof{opacity:1;animation:failHide 0s linear 5s forwards}
+.intro-play.intro-open #ilRoof{opacity:0;transition:opacity 950ms ease}
+.intro-play .intro__panel{opacity:0;animation:failShow 0s linear 5s forwards}
+.intro-play.intro-fly .intro__panel{opacity:1;transition:opacity 550ms ease 200ms}
+.intro-play .intro__panel .wordmark{visibility:hidden;animation:failShow 0s linear 5s forwards}
+.intro-play .intro__cue{opacity:0}
+
+/* titolo e prenotazione, subito sotto la pianta */
+.welcome{position:relative;padding:2.6rem var(--gutter) 3rem;background:var(--ink)}
+.welcome .eyebrow{display:block;margin-bottom:.9rem;color:var(--gold-hi)}
+.welcome .display{margin-bottom:1rem}
+.welcome .lede{color:rgba(243,236,226,.86);max-width:32ch;margin:0 0 1.6rem}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.6rem}
+.hero__ctas .btn{flex:1 1 auto}
+.trust{display:flex;gap:.5rem;overflow-x:auto;margin:1rem calc(-1*var(--gutter)) 0;padding:0 var(--gutter);scrollbar-width:none}
+.trust::-webkit-scrollbar{display:none}
+.trust li{flex:none;list-style:none;display:flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border-radius:999px;font-size:.84rem;color:var(--text-on-ink);background:rgba(243,236,226,.07);border:1px solid rgba(243,236,226,.1)}
+.trust svg{width:1rem;height:1rem;color:var(--gold)}
+
+/* ───────────────────────── Sezioni ───────────────────────── */
+section{position:relative}
+.sec{padding:4.5rem var(--gutter)}
+.sec__head{margin-bottom:2rem}
+.sec__head .eyebrow{display:block;margin-bottom:.8rem}
+.sec__head .lede{margin-top:.9rem;max-width:34ch}
+.paper{--gold-deep:#7A5C24;background:var(--paper);color:var(--text-on-paper)}
+.cipria{--gold-deep:#76591F;--muted-on-paper:#645A50;background:var(--cipria);color:var(--text-on-paper)}
+
+/* Rivelazione allo scroll (sobria) */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 800ms cubic-bezier(.2,.7,.2,1),transform 800ms cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ───────────────────────── Camere (carosello) ───────────────────────── */
+.rail{display:flex;gap:.85rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) .5rem;scroll-padding:0 var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail__item{flex:0 0 82%;scroll-snap-align:start;display:flex}
+.room-card{flex:1;width:100%;position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5.2;background:var(--ink-2);text-align:left;isolation:isolate}
+.room-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.room-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,0) 30%,rgba(14,12,10,.7) 60%,rgba(14,12,10,.92) 100%)}
+.room-card__body{display:block;position:absolute;left:0;right:0;bottom:0;padding:1.25rem 1.25rem 1.35rem}
+.room-card__tag{font:500 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:.55rem;display:block}
+.room-card .h3{display:block;color:var(--text-on-ink);margin-bottom:.6rem}
+.room-card__meta{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5rem;font-size:.86rem;color:rgba(243,236,226,.78)}
+.room-card__price{color:var(--gold);font-weight:500;white-space:nowrap}
+.room-card__price b{font-family:var(--serif);font-weight:500;font-size:1.25rem;letter-spacing:-.01em}
+.room-card--placeholder{background:repeating-linear-gradient(135deg,var(--ink-2) 0 14px,#1b1814 14px 15px);border:1px dashed rgba(201,164,92,.35)}
+.room-card--placeholder::after{display:none}
+.room-card--placeholder .crown-big{position:absolute;top:34%;left:50%;width:4.5rem;height:3.2rem;transform:translate(-50%,-50%);color:var(--gold);opacity:.55}
+.rail-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.84rem;color:var(--muted-on-ink)}
+.dots{display:flex;gap:.4rem}
+.dots i{width:.38rem;height:.38rem;border-radius:50%;background:rgba(243,236,226,.25);transition:background-color 200ms ease, transform 200ms ease}
+.dots i.on{background:var(--gold);transform:scale(1.25)}
+
+/* ───────────────────────── Rituale ───────────────────────── */
+.ritual__img{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;margin:0 0 2rem;position:relative}
+.ritual__img img{width:100%;height:100%;object-fit:cover}
+.ritual__img figcaption{position:absolute;left:.75rem;bottom:.75rem;padding:.4rem .7rem;border-radius:999px;font-size:.75rem;letter-spacing:.04em;color:var(--text-on-ink);background:rgba(14,12,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ritual-list{list-style:none;margin:0;padding:0}
+.ritual-list li{display:grid;grid-template-columns:2.75rem 1fr;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line-on-paper)}
+.ritual-list li:last-child{border-bottom:1px solid var(--line-on-paper)}
+.ritual-list .ico{width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;background:rgba(138,106,47,.1);color:var(--gold-deep)}
+.ritual-list .ico svg{width:1.3rem;height:1.3rem}
+.ritual-list h3{font:500 1.06rem/1.3 var(--sans);letter-spacing:.005em;margin:.15rem 0 .25rem;color:var(--text-on-paper)}
+.ritual-list p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted-on-paper)}
+.courtyard{margin:2.5rem 0 0;border-radius:var(--radius-lg);overflow:hidden;position:relative;aspect-ratio:16/11}
+.courtyard img{width:100%;height:100%;object-fit:cover}
+.courtyard figcaption{position:absolute;inset:auto 0 0 0;padding:2.5rem 1.1rem 1rem;background:linear-gradient(rgba(14,12,10,0),rgba(14,12,10,.75));color:var(--text-on-ink)}
+.courtyard figcaption b{display:block;font:500 1.3rem/1.15 var(--serif);letter-spacing:-.01em}
+.courtyard figcaption span{font-size:.88rem;opacity:.85}
+
+/* ───────────────────────── Recensioni ───────────────────────── */
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem}
+.score-tile{display:flex;flex-direction:column;gap:.4rem;padding:1.1rem 1.15rem;border-radius:var(--radius);background:var(--ink-2);border:1px solid var(--line-on-ink)}
+.score-tile--main{grid-column:1/-1;padding:1.35rem 1.35rem 1.25rem}
+.score-tile__src{font:500 .68rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-on-ink)}
+.score-tile__val{font-family:var(--serif);font-optical-sizing:auto;font-weight:500;font-size:2.4rem;line-height:1;letter-spacing:-.02em;color:var(--text-on-ink)}
+.score-tile--main .score-tile__val{font-size:4.5rem;letter-spacing:-.03em;color:var(--gold)}
+.score-tile__val small{font-family:var(--sans);font-size:max(.85rem,.3em);font-weight:400;letter-spacing:0;color:var(--muted-on-ink);margin-left:.2em}
+.score-tile__meta{font-size:.84rem;color:var(--muted-on-ink)}
+.themes-label{display:block;font:500 .68rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-on-ink);margin:0 0 .75rem}
+.themes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.themes li{padding:.45rem .8rem;border-radius:999px;font-size:.84rem;background:rgba(201,164,92,.08);border:1px solid rgba(201,164,92,.22)}
+.subscores{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;margin:0 0 1.75rem}
+.subscores div{display:flex;justify-content:space-between;align-items:baseline;padding:.55rem 0;border-top:1px solid var(--line-on-ink);font-size:.88rem}
+.subscores dt{color:var(--muted-on-ink)}
+.subscores dd{margin:0;color:var(--text-on-ink);font-variant-numeric:tabular-nums}
+.source-note{margin-top:1rem;font-size:.78rem;color:var(--muted-on-ink)}
+
+/* ───────────────────────── Dintorni ───────────────────────── */
+.places{list-style:none;margin:0;padding:0}
+.places li{display:flex;align-items:baseline;gap:.75rem;padding:1rem 0;border-top:1px solid var(--line-on-paper)}
+.places li:last-child{border-bottom:1px solid var(--line-on-paper)}
+.places .name{font:500 1.2rem/1.2 var(--serif);letter-spacing:-.005em;flex:1}
+.places .name small{display:block;font:400 .84rem/1.4 var(--sans);color:var(--muted-on-paper);letter-spacing:.005em;margin-top:.15rem}
+.places .time{font-size:.95rem;color:var(--gold-deep);font-weight:500;white-space:nowrap;text-align:right}
+.places .time small{display:block;font-weight:400;color:var(--muted-on-paper);font-size:.78rem}
+.story{margin-top:2rem;padding:1.35rem;border-radius:var(--radius);background:rgba(255,255,255,.45);border:1px solid var(--line-on-paper)}
+.story p{margin:.5rem 0 0;font-size:.95rem;color:var(--muted-on-paper)}
+.story h3{font:500 1.15rem/1.25 var(--serif);margin:.5rem 0 0;color:var(--text-on-paper)}
+
+/* ───────────────────────── Info ───────────────────────── */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fact{padding:1rem;border-radius:var(--radius);background:var(--ink-2);border:1px solid var(--line-on-ink)}
+.fact span{display:block;font:500 .68rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-on-ink);margin-bottom:.45rem}
+.fact b{font:500 1.2rem/1.2 var(--serif);letter-spacing:-.005em;color:var(--text-on-ink)}
+.fact--wide{grid-column:1/-1}
+.fact small{display:block;margin-top:.35rem;font-size:.8rem;color:var(--muted-on-ink)}
+.cin{margin-top:1.25rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem;border-radius:var(--radius);border:1px dashed var(--line-on-ink);font-size:.82rem;color:var(--muted-on-ink)}
+.cin code{font:500 .86rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);letter-spacing:.04em}
+
+/* ───────────────────────── Contatti ───────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.contact{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;padding:1.1rem;border-radius:var(--radius);background:var(--ink-2);border:1px solid var(--line-on-ink);text-decoration:none}
+.contact svg{width:1.4rem;height:1.4rem;color:var(--gold)}
+.contact b{font-weight:500;font-size:1rem}
+.contact small{display:block;color:var(--muted-on-ink);font-size:.8rem;margin-top:.15rem}
+
+/* ───────────────────────── Footer ───────────────────────── */
+footer.site{padding:3.5rem var(--gutter) calc(var(--bar-h) + 3rem + var(--safe-b));text-align:center;border-top:1px solid var(--line-on-ink)}
+footer.site .wordmark{font-size:2.6rem;margin-bottom:1.5rem}
+footer.site p{margin:.25rem 0;font-size:.84rem;color:var(--muted-on-ink)}
+footer.site nav{display:flex;justify-content:center;gap:1.25rem;margin:1.5rem 0 1rem;font-size:.84rem}
+footer.site nav a{color:var(--text-on-ink);text-decoration:none;opacity:.85}
+
+/* ───────────────────────── Barra prenotazione (materiale) ───────────────────────── */
+.bookbar{position:fixed;z-index:45;left:.6rem;right:.6rem;bottom:calc(.6rem + var(--safe-b));display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .6rem .6rem 1.15rem;border-radius:1.4rem;background:rgba(23,20,17,.88);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(201,164,92,.16);box-shadow:inset 0 1px 0 rgba(230,207,158,.12),0 18px 40px rgba(0,0,0,.45);transform:translateY(calc(100% + 1.5rem));will-change:transform}
+.bookbar__price{line-height:1.2}
+.bookbar__price b{font:500 1.3rem/1 var(--serif);color:var(--text-on-ink);letter-spacing:-.01em}
+.bookbar__price small{display:block;font-size:.76rem;color:var(--muted-on-ink);margin-top:.2rem}
+.bookbar .btn{min-height:3rem}
+
+/* ───────────────────────── Fogli (bottom sheet) ───────────────────────── */
+.sheet{position:fixed;inset:0;z-index:70}
+.sheet[hidden]{display:none}
+.sheet__scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0}
+.sheet__panel{position:absolute;left:0;right:0;bottom:0;max-height:calc(100svh - env(safe-area-inset-top,0px) - 2.25rem);display:flex;flex-direction:column;background:var(--ink-2);color:var(--text-on-ink);border-radius:1.75rem 1.75rem 0 0;box-shadow:0 10rem 0 0 var(--ink-2), 0 -20px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(230,207,158,.10);transform:translate3d(0,100%,0);transform-origin:50% 0;will-change:transform;outline:none;overflow:hidden}
+.sheet__panel::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
+.sheet__grip{flex:none;touch-action:none;cursor:grab;padding:.6rem var(--gutter) .9rem;user-select:none;-webkit-user-select:none}
+.sheet__grip:active{cursor:grabbing}
+.sheet__grip::before{content:"";display:block;width:2.4rem;height:.3rem;border-radius:999px;background:rgba(243,236,226,.28);margin:0 auto .9rem}
+.sheet__title{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.sheet__title h2{font:500 1.5rem/1.1 var(--serif);letter-spacing:-.01em;margin:0}
+.icon-btn{width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;background:rgba(243,236,226,.08);flex:none}
+.icon-btn svg{width:1rem;height:1rem}
+.icon-btn[disabled]{opacity:.3}
+.sheet__body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 var(--gutter) 1.5rem}
+.sheet__foot{flex:none;padding:.85rem var(--gutter) calc(.85rem + var(--safe-b));border-top:1px solid var(--line-on-ink);background:rgba(23,20,17,.92);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+
+/* Galleria camera */
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gutter));scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;background:var(--ink-3)}
+.gallery-wrap{position:relative;margin-bottom:1.4rem}
+.gallery-count{position:absolute;right:.75rem;bottom:.75rem;padding:.3rem .6rem;border-radius:999px;font-size:.75rem;background:rgba(14,12,10,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.room-specs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.25rem}
+.room-specs span{padding:.4rem .7rem;border-radius:999px;font-size:.82rem;background:rgba(243,236,226,.06);border:1px solid rgba(243,236,226,.1)}
+.room-text{color:rgba(243,236,226,.82);margin:0 0 1.5rem}
+.feature-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem;font-size:.92rem}
+.feature-list li{display:flex;gap:.5rem;align-items:flex-start}
+.feature-list svg{width:1rem;height:1rem;color:var(--gold);flex:none;margin-top:.22rem}
+.price-big b{font:500 1.5rem/1 var(--serif);letter-spacing:-.01em}
+.price-big small{display:block;font-size:.76rem;color:var(--muted-on-ink);margin-top:.25rem}
+
+/* Prenotazione */
+.step{padding:1.25rem 0;border-top:1px solid var(--line-on-ink)}
+.step:first-child{border-top:0;padding-top:.25rem}
+.step__label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.9rem}
+.step__label b{font:500 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.step__label span{font-size:.88rem;color:var(--muted-on-ink);text-align:right}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.cal-nav h3{font:500 1.15rem/1 var(--serif);margin:0;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.25rem;text-align:center}
+.cal .dow{font-size:.7rem;letter-spacing:.1em;color:var(--muted-on-ink);padding:.35rem 0}
+.cal button{position:relative;height:2.6rem;font-size:.95rem;font-variant-numeric:tabular-nums;z-index:0}
+.cal button[disabled]{color:rgba(243,236,226,.22);cursor:default}
+.cal button.in-range::before{content:"";position:absolute;inset:.2rem 0;background:rgba(201,164,92,.16);z-index:-1}
+.cal button.start::before,.cal button.end::before{content:"";position:absolute;inset:.2rem 0;background:rgba(201,164,92,.16);z-index:-1}
+.cal button.start::before{left:50%}
+.cal button.end::before{right:50%}
+.cal button.start:not(.has-end)::before,.cal button.start.end::before{display:none}
+.cal button.start::after,.cal button.end::after{content:"";position:absolute;top:50%;left:50%;width:2.4rem;height:2.4rem;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);z-index:-1}
+.cal button.start,.cal button.end{color:#17120A;font-weight:600}
+.cal button.today{font-weight:600;color:var(--gold)}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+.stepper + .stepper{border-top:1px solid rgba(243,236,226,.06)}
+.stepper small{display:block;color:var(--muted-on-ink);font-size:.8rem}
+.stepper__ctrl{display:flex;align-items:center;gap:.9rem;font-variant-numeric:tabular-nums}
+.stepper__ctrl button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid rgba(243,236,226,.22);display:grid;place-items:center;font-size:1.15rem;line-height:1}
+.stepper__ctrl button[disabled]{opacity:.3}
+.room-opt{display:flex;align-items:center;gap:.85rem;width:100%;padding:.6rem;border-radius:1rem;border:1px solid rgba(243,236,226,.1);text-align:left;margin-bottom:.55rem;transition:border-color 160ms ease, background-color 160ms ease, transform 120ms ease-out}
+.room-opt img{width:4rem;height:4rem;border-radius:.7rem;object-fit:cover;flex:none}
+.room-opt .t{flex:1}
+.room-opt .t b{display:block;font:500 1.05rem/1.2 var(--serif)}
+.room-opt .t small{color:var(--muted-on-ink);font-size:.8rem}
+.room-opt .p{font-size:.9rem;color:var(--gold);white-space:nowrap}
+.room-opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,164,92,.08)}
+.room-opt[disabled]{opacity:.35}
+.direct-note{display:flex;gap:.75rem;align-items:flex-start;margin-top:1rem;padding:1rem;border-radius:1rem;background:rgba(201,164,92,.08);border:1px solid rgba(201,164,92,.22);font-size:.86rem;line-height:1.45;color:rgba(243,236,226,.85)}
+.direct-note svg{width:1.2rem;height:1.2rem;color:var(--gold);flex:none;margin-top:.1rem}
+.help-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;min-height:2.75rem;color:var(--gold);font-weight:500;text-decoration:none}
+.help-link svg{width:1.15rem;height:1.15rem}
+.stay-times{margin:.75rem 0 0;font-size:.84rem;color:var(--muted-on-ink)}
+.preview-flag{margin:.9rem 0 0;font-size:.76rem;color:var(--muted-on-ink);line-height:1.45}
+
+/* ───────────────────────── Bagni ───────────────────────── */
+.bath-item{flex:0 0 72%;scroll-snap-align:start;display:flex}
+.bath-card{flex:1;width:100%;position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:3/4;background:var(--ink-2);text-align:left;isolation:isolate}
+.bath-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.bath-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.88) 100%)}
+.bath-card__body{position:absolute;left:0;right:0;bottom:0;display:block;padding:1.1rem 1.15rem 1.2rem}
+.bath-card__room{display:block;font:500 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:.45rem}
+.bath-card__text{display:block;font:500 1.15rem/1.25 var(--serif);letter-spacing:-.005em;color:var(--text-on-ink)}
+
+/* ───────────────────────── La casa ───────────────────────── */
+.house-hero{margin:0 0 .6rem;border-radius:var(--radius-lg);overflow:hidden;position:relative;aspect-ratio:16/15}
+.house-hero img,.house-pair img{width:100%;height:100%;object-fit:cover;display:block}
+.house-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0}
+.house-pair figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:3/4}
+.house-cap{position:absolute;inset:auto 0 0 0;padding:2.2rem .9rem .85rem;background:linear-gradient(rgba(14,12,10,0),rgba(14,12,10,.8));color:var(--text-on-ink)}
+.house-cap b{display:block;font:500 1.1rem/1.15 var(--serif);letter-spacing:-.005em}
+.house-cap span{display:block;margin-top:.2rem;font-size:.82rem;opacity:.92}
+.bath-amen,.extras{margin-top:1.75rem}
+.paper .themes-label{color:var(--muted-on-paper)}
+.tips{list-style:none;margin:.6rem 0 0;padding:0}
+.tips li{padding:.6rem 0;border-top:1px solid var(--line-on-paper);font-size:.95rem;line-height:1.45;color:var(--muted-on-paper)}
+.tips b{font-weight:500;color:var(--text-on-paper)}
+.tips-h{display:block;margin-top:1.4rem}
+.host{margin-top:1.25rem;padding:1.25rem;border-radius:var(--radius);border:1px solid var(--line-on-ink);background:var(--ink-2)}
+.host h3{font:500 1.45rem/1.2 var(--serif);margin:.45rem 0 .5rem;color:var(--text-on-ink)}
+.host p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted-on-ink)}
+.host small{display:block;margin-top:.7rem;font-size:.8rem;color:var(--gold)}
+.social{display:flex;gap:.6rem;margin-top:.75rem}
+.social a{flex:1;min-height:2.75rem;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--line-on-ink);color:var(--text-on-ink);text-decoration:none;font-size:.9rem;font-weight:500}
+
+/* ───────────────────────── Prima di partire: riquadri che aprono i fogli ───────────────────────── */
+.hub{display:grid;gap:.6rem}
+.hub__card{display:flex;align-items:center;gap:.9rem;width:100%;min-height:4.5rem;padding:.95rem 1rem .95rem 1rem;border-radius:var(--radius);background:var(--ink-2);border:1px solid var(--line-on-ink);text-align:left;color:var(--text-on-ink)}
+.hub__ico{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:rgba(201,164,92,.1);color:var(--gold);flex:none}
+.hub__ico svg{width:1.25rem;height:1.25rem}
+.hub__txt{flex:1;min-width:0}
+.hub__txt b{display:block;font:500 1.15rem/1.2 var(--serif);letter-spacing:-.005em}
+.hub__txt small{display:block;margin-top:.2rem;font-size:.82rem;line-height:1.35;color:var(--muted-on-ink)}
+.hub__go{width:1rem;height:1rem;color:var(--gold);flex:none}
+.sheet-claim{font:500 1.45rem/1.15 var(--serif);font-optical-sizing:auto;letter-spacing:-.01em;margin:.1rem 0 .7rem}
+.sheet__body > .lede{margin:0 0 1.25rem;font-size:1rem}
+.sheet__body:last-child{padding-bottom:calc(1.75rem + var(--safe-b))}
+.sheet__panel.paper{--gold-deep:#7A5C24;background:var(--paper);color:var(--text-on-paper);box-shadow:0 10rem 0 0 var(--paper), 0 -20px 60px rgba(0,0,0,.5)}
+.sheet__panel.paper .sheet__grip::before{background:rgba(35,30,25,.25)}
+.sheet__panel.paper .icon-btn{background:rgba(35,30,25,.07)}
+
+/* Toast */
+.toast{pointer-events:none;position:fixed;z-index:90;left:50%;top:calc(env(safe-area-inset-top,0px) + .8rem);transform:translate(-50%,-160%);width:max-content;max-width:calc(100vw - 2rem);padding:.75rem 1.1rem;border-radius:1.2rem;font-size:.86rem;line-height:1.35;text-align:center;background:rgba(35,31,27,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(201,164,92,.2);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform 420ms cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ───────────────────────── Accessibilità ───────────────────────── */
+@media (max-height: 520px){   /* telefono in orizzontale: pannello compatto */
+  .room-panel{padding:.55rem .9rem .7rem 1rem;bottom:calc(.6rem + var(--safe-b))}
+  .room-panel__back{min-height:2.3rem}
+  .r3d-ctrl button{width:2rem;height:2rem}
+  .tag3d{top:calc(env(safe-area-inset-top,0px) + .7rem)}
+  .intro .room-panel__nav{display:none}
+  .room-panel__head{margin-top:.3rem}
+  .room-panel__head .eyebrow,.room-panel__price small,.room-panel__specs{display:none}
+  .room-panel__name{margin:0;font-size:1.45rem}
+  .room-panel__actions{margin-top:.5rem}
+  .room-panel__actions .btn{min-height:2.5rem}
+  .room-panel__nav button{min-height:2.25rem}
+}
+@media (max-height: 520px) and (min-width: 560px){
+  .r3d-ctrl{top:.35rem;right:.7rem;left:auto;margin:0;box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .intro__cue svg{animation:none}
+  .rcar{transition:none}
+  .intro__bottom,.room-panel,.intro.is-room .intro__bottom{transform:none !important}
+  .r3d,.r3d__poster,.r3d__canvas,.r3d__hint{transition:none}
+  .reveal{transform:none;transition:opacity 300ms ease}
+  .toast{transition:opacity 200ms ease;transform:translate(-50%,0);opacity:0}
+  .toast.show{opacity:1}
+  .pressable.is-pressed{transform:none;opacity:.8}
+  .sheet__scrim{transition:opacity 200ms ease}
+}
+@media (prefers-reduced-transparency: reduce){
+  .intro__panel,.tag3d,.spot__label,.r3d-ctrl{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:var(--ink-2) !important}
+  .topbar::before,.bookbar,.menu,.toast,.gallery-count,.ritual__img figcaption{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:var(--ink-2) !important}
+}
+@media (prefers-contrast: more){
+  :root{--muted-on-ink:#D6CCBF;--muted-on-paper:#3E372F;--line-on-ink:rgba(201,164,92,.6);--line-on-paper:rgba(35,30,25,.45)}
+  .bookbar,.menu{background:var(--ink) !important;border-color:var(--gold)}
+}
+@media (min-width: 700px){
+  /* preview pensata per mobile: su schermi larghi resta una colonna centrata */
+  body{max-width:430px;margin:0 auto;box-shadow:0 0 0 1px rgba(201,164,92,.12)}
+  .topbar{max-width:430px;margin:0 auto}
+  .bookbar{left:calc(50vw - 215px + .6rem);right:calc(50vw - 215px + .6rem)}
+  .sheet__panel{max-width:430px;margin:0 auto}
+  .menu{right:calc(50vw - 215px + var(--gutter))}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────────── Simboli SVG riutilizzati ───────────── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crown" viewBox="0 0 40 28"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 21 4.5 7.5l8.5 7.3L20 4.2l7 10.6 8.5-7.3L34 21Z"/><path d="M6.4 24.4h27.2"/></g><g fill="currentColor"><circle cx="4.5" cy="6.4" r="1.7"/><circle cx="20" cy="3" r="1.9"/><circle cx="35.5" cy="6.4" r="1.7"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8L6 11.6l-4.3-4 5.8-.7z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3.5 11h17M5 16h14v2.5M5 16v2.5"/><circle cx="8" cy="13.5" r=".6"/><circle cx="16" cy="13.5" r=".6"/></g></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></g></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></g></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h9l-.6 6.2a3.9 3.9 0 0 1-7.8 0z"/><path d="M12 13.5V20M8.5 20.5h7"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></g></symbol>
+    <symbol id="i-bath" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5.5A1.5 1.5 0 0 1 9 5.2M7 20l-1 1.5M17 20l1 1.5"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4.5"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ───────────── Logo d'apertura (solo la prima visita) ───────────── -->
+<div class="splash" id="splash" aria-hidden="true">
+  <span class="wordmark"><svg class="crown" viewBox="0 0 40 28"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 21 4.5 7.5l8.5 7.3L20 4.2l7 10.6 8.5-7.3L34 21Z"/><path d="M6.4 24.4h27.2"/></g><g fill="currentColor"><circle cx="4.5" cy="6.4" r="1.7"/><circle cx="20" cy="3" r="1.9"/><circle cx="35.5" cy="6.4" r="1.7"/></g></svg><span class="name">Mil<span class="u">u</span></span></span>
+</div>
+
+<!-- ───────────── Barra superiore ───────────── -->
+<header class="topbar" id="topbar">
+  <a href="#top" class="wordmark wordmark--row" aria-label="B&amp;B Milù, torna su">
+    <svg class="crown" aria-hidden="true"><use href="#crown"/></svg>
+    <span class="name" aria-hidden="true">Mil<span class="u">u</span></span>
+  </a>
+  <div class="topbar__actions">
+    <button class="chip-btn pressable" id="langBtn" aria-label="Cambia lingua: English">EN</button>
+    <button class="chip-btn pressable" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Sezioni">
+  <a href="#camere">Le camere <span>4</span></a>
+  <a href="#bagni">I bagni</a>
+  <a href="#rituale">L'esperienza</a>
+  <a href="#casa">La casa</a>
+  <a href="#recensioni">Recensioni <span>9,8</span></a>
+  <a href="#dintorni">Dintorni</a>
+  <a href="#info">Informazioni</a>
+  <hr>
+  <a href="#contatti">Contatti</a>
+</nav>
+
+<div id="page">
+<main id="top">
+
+  <!-- ───────────── Apertura: logo, le 4 camere, poi la vista 3D della sola camera scelta ───────────── -->
+  <section class="intro" id="intro" aria-label="La casa">
+    <div class="intro__stage" id="introStage" tabindex="-1">
+      <div class="r3d" id="r3d">
+        <img class="r3d__poster" id="r3dPoster" alt="" decoding="async">
+        <canvas class="r3d__canvas" id="r3dCanvas" tabindex="0" role="application" aria-roledescription="modello 3D" aria-label="Modello 3D della camera"></canvas>
+        <span class="r3d__load" aria-hidden="true"></span>
+        <p class="r3d__hint" id="r3dHint" aria-hidden="true">Trascina per girare · pizzica per avvicinarti</p>
+      </div>
+      <p class="sr" id="ilLive" aria-live="polite"></p>
+      <span class="tag3d">Modello 3D realizzato con IA</span>
+      <span class="intro__probe" id="ilProbe"></span>
+      <div class="intro__bottom" id="ilBottom">
+        <div class="intro__panel intro__brand" id="ilPanel">
+          <span class="wordmark" role="img" aria-label="Milù"><svg class="crown" aria-hidden="true"><use href="#crown"/></svg><span class="name" aria-hidden="true">Mil<span class="u">u</span></span></span>
+          <p class="intro__brand-sub">Milù Apartments</p>
+        </div>
+        <h2 class="intro__title">Scegli la tua camera</h2>
+        <div class="rcar" id="ilCar" role="region" aria-roledescription="carosello" aria-label="Le quattro camere: tocca una camera per vederla in 3D">
+          <ul class="rcar__track" id="ilCarTrack" role="list"></ul>
+        </div>
+        <p class="rcar__hint" aria-hidden="true">Tocca una camera per entrare in 3D</p>
+        <div class="rcar__ctrl">
+          <button class="rcar__btn pressable" id="ilCarPrev" type="button" aria-controls="ilCar" aria-label="Camera precedente"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="rcar__btn pressable" id="ilCarPause" type="button" aria-controls="ilCar" aria-pressed="false" aria-label="Ferma lo scorrimento delle camere"><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button class="rcar__btn pressable" id="ilCarNext" type="button" aria-controls="ilCar" aria-label="Camera successiva"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+        <p class="intro__or" aria-hidden="true"><span>oppure</span></p>
+        <button class="btn btn--gold pressable intro__cta" data-open-booking>Verifica disponibilità</button>
+      </div>
+      <div class="room-panel" id="ilRoom" role="region" aria-label="Camera scelta" inert>
+        <div class="r3d-ctrl" id="r3dCtrl" role="group" aria-label="Muovi il modello 3D">
+          <button type="button" class="pressable" data-r3="left" aria-label="Gira a sinistra"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 13.2A7.5 7.5 0 1 0 6.4 6.6M4.3 3.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="pressable" data-r3="up" aria-label="Guarda più dall'alto"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 14.5 12 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="pressable" data-r3="out" aria-label="Allontana"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="pressable" data-r3="reset" aria-label="Torna alla vista iniziale"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 11 12 5l7.5 6M6.8 9.4V19h10.4V9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="pressable" data-r3="in" aria-label="Avvicina"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="pressable" data-r3="down" aria-label="Guarda più di lato"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="pressable" data-r3="right" aria-label="Gira a destra"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 13.2A7.5 7.5 0 1 0 6.4 6.6M4.3 3.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <button class="room-panel__back pressable" id="ilBack" type="button"><svg aria-hidden="true"><use href="#i-chev-r"/></svg>Tutte le camere</button>
+        <div class="room-panel__head">
+          <div><span class="eyebrow" id="ilRoomTag"></span><h2 class="room-panel__name" id="ilRoomName" tabindex="-1"></h2></div>
+          <p class="room-panel__price" id="ilRoomPrice"></p>
+        </div>
+        <p class="room-panel__specs" id="ilRoomSpecs"></p>
+        <div class="room-panel__actions">
+          <button class="btn btn--ghost pressable" id="ilRoomPhotos" type="button">Foto e dettagli</button>
+          <button class="btn btn--gold pressable" id="ilRoomBook" type="button">Prenota</button>
+        </div>
+        <div class="room-panel__nav" id="ilRoomNav" role="group" aria-label="Cambia camera"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Benvenuto: titolo e prenotazione sotto la pianta ───────────── -->
+  <section class="welcome" aria-labelledby="hero-title">
+    <span class="eyebrow">B&amp;B Milù · Sant'Egidio del Monte Albino</span>
+    <h1 class="display" id="hero-title">Piccolo lusso tra Pompei e <em class="gold">la Costiera.</em></h1>
+    <p class="lede">Quattro camere curate come una maison, colazione dolce e salata, parcheggio gratuito. Ai piedi dei Monti Lattari.</p>
+    <div class="hero__ctas" id="heroCtas">
+      <button class="btn btn--gold pressable" data-open-booking>Verifica disponibilità</button>
+      <a class="btn btn--ghost pressable" href="#camere">Le camere</a>
+    </div>
+    <ul class="trust" aria-label="In breve">
+      <li><svg aria-hidden="true"><use href="#i-star"/></svg>9,8 su Booking · 23 recensioni</li>
+      <li><svg aria-hidden="true"><use href="#i-car"/></svg>Parcheggio gratuito</li>
+      <li><svg aria-hidden="true"><use href="#i-cup"/></svg>Colazione inclusa</li>
+      <li><svg aria-hidden="true"><use href="#i-key"/></svg>Check-in dalle 14:00</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── Camere ───────────── -->
+  <section class="sec" id="camere" aria-labelledby="camere-title">
+    <div class="sec__head reveal">
+      <span class="eyebrow">Le camere</span>
+      <h2 class="h2" id="camere-title">Ognuna con il suo <em class="gold">carattere.</em></h2>
+      <p class="lede">Velluto, marmo, oro e una suite con idromassaggio. La colazione è sempre inclusa.</p>
+    </div>
+    <div class="rail" id="roomRail" role="list"></div>
+    <div class="rail-meta"><span id="railCount">1 / 4</span><div class="dots" id="railDots" aria-hidden="true"></div></div>
+  </section>
+
+  <!-- ───────────── Bagni ───────────── -->
+  <section class="sec" id="bagni" aria-labelledby="bagni-title" style="padding-top:1rem">
+    <div class="sec__head reveal">
+      <span class="eyebrow">I bagni</span>
+      <h2 class="h2" id="bagni-title">Bagni da <em class="gold">grand hotel.</em></h2>
+      <p class="lede">Marmi, rubinetteria dorata e luci soffuse: i bagni sono il nostro orgoglio.</p>
+    </div>
+    <div class="rail" id="bathRail" role="list">
+      <div class="bath-item" role="listitem"><button class="bath-card pressable" data-room="suite" data-index="1" aria-label="Bagno della Suite: marmo azzurro e oro"><img loading="lazy" alt="" src="assets/photos/suite-bagno.jpg"><span class="bath-card__body"><span class="bath-card__room">Suite</span><span class="bath-card__text">Marmo azzurro e oro, specchio luminoso</span></span></button></div>
+      <div class="bath-item" role="listitem"><button class="bath-card pressable" data-room="deluxe" data-index="1" aria-label="Bagno della Camera Deluxe: doppio lavabo e specchio retroilluminato"><img loading="lazy" alt="" src="assets/photos/deluxe-bagno.jpg"><span class="bath-card__body"><span class="bath-card__room">Camera Deluxe</span><span class="bath-card__text">Doppio lavabo e specchio retroilluminato</span></span></button></div>
+      <div class="bath-item" role="listitem"><button class="bath-card pressable" data-room="familiare" data-index="1" aria-label="Bagno della camera Corallo: marmo rosa e doccia decorata"><img loading="lazy" alt="" src="assets/photos/familiare-bagno.jpg"><span class="bath-card__body"><span class="bath-card__room">Corallo</span><span class="bath-card__text">Marmo rosa e doccia decorata</span></span></button></div>
+      <div class="bath-item" role="listitem"><button class="bath-card pressable" data-room="giardino" data-index="1" aria-label="Bagno della camera Smeraldo: mosaico e linee pulite"><img loading="lazy" alt="" src="assets/photos/giardino-bagno.jpg"><span class="bath-card__body"><span class="bath-card__room">Smeraldo</span><span class="bath-card__text">Mosaico e linee pulite</span></span></button></div>
+    </div>
+    <div class="bath-amen reveal"><span class="themes-label">In ogni bagno</span>
+      <ul class="themes"><li>Doccia ampia a pioggia</li><li>Bidet</li><li>Asciugacapelli</li><li>Accappatoi</li><li>Prodotti di cortesia</li><li>Asciugamani in cotone</li><li>Riscaldamento</li><li>Specchio illuminato</li></ul>
+    </div>
+  </section>
+
+  <!-- ───────────── Rituale ───────────── -->
+  <section class="sec paper" id="rituale" aria-labelledby="rituale-title">
+    <div class="sec__head reveal">
+      <span class="eyebrow">L'esperienza</span>
+      <h2 class="h2" id="rituale-title">Il rituale <em class="gold">Milù.</em></h2>
+      <p class="lede">I piccoli gesti che gli ospiti ricordano.</p>
+    </div>
+    <figure class="ritual__img reveal">
+      <img loading="lazy" alt="Aperitivo di benvenuto nella Suite: bollicine, calici, stuzzichini e fiori"
+           src="assets/photos/aperitivo.jpg">
+      <figcaption>Aperitivo di benvenuto</figcaption>
+    </figure>
+    <ul class="ritual-list">
+      <li class="reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-glass"/></svg></span><div><h3>Un calice all'arrivo</h3><p>Ti accogliamo con un aperitivo e qualche stuzzichino, come si fa a casa.</p></div></li>
+      <li class="reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><div><h3>Colazione dolce e salata</h3><p>Abbondante e varia, con un caffè di qualità. Te la serviamo in camera, dalle 8 alle 12. Allergie? Avvisaci prima.</p></div></li>
+      <li class="reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-bath"/></svg></span><div><h3>Idromassaggio per due</h3><p>Nella Suite, per anniversari e notti speciali.</p></div></li>
+      <li class="reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-car"/></svg></span><div><h3>Parcheggio gratuito in struttura</h3><p>Dieci posti auto di fronte alla struttura: arrivi e lasci la macchina qui, senza pensieri e senza costi.</p></div></li>
+      <li class="reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h3>Consigli da chi vive qui</h3><p>Ristoranti, sentieri e spiagge: ti diciamo dove andare, come farebbe un amico.</p></div></li>
+    </ul>
+    <div class="extras reveal"><span class="themes-label">Su richiesta</span>
+      <ul class="themes"><li>Pacchetto romantico: fiori e spumante</li><li>Late check-out</li><li>Culla gratuita fino a 3 anni</li><li>Lavanderia</li><li>Transfer da stazione e aeroporto</li></ul>
+    </div>
+  </section>
+
+  <!-- ───────────── La casa ───────────── -->
+  <section class="sec cipria" id="casa" aria-labelledby="casa-title">
+    <div class="sec__head reveal">
+      <span class="eyebrow">La casa</span>
+      <h2 class="h2" id="casa-title">Spazi per stare <em class="gold">fuori.</em></h2>
+      <p class="lede">Un terrazzo comune per tutti gli ospiti, a ogni ora, e due terrazzi privati: uno per la Suite, uno per Smeraldo.</p>
+    </div>
+    <figure class="house-hero reveal">
+      <img loading="lazy" src="assets/photos/terrazzo-comune-alto.jpg" alt="Il terrazzo comune visto dall'alto, con pergolato coperto, tavolo e sedute in ferro battuto">
+      <figcaption class="house-cap"><b>Il terrazzo comune</b><span>Coperto, all'ingresso: il posto per un caffè all'aperto e due chiacchiere la sera.</span></figcaption>
+    </figure>
+    <div class="house-pair reveal">
+      <figure><img loading="lazy" src="assets/photos/terrazzo-comune-salotto.jpg" alt="Angolo salotto del terrazzo comune con divanetto e poltrone"><figcaption class="house-cap"><b>Angolo relax</b><span>Sul terrazzo comune</span></figcaption></figure>
+      <figure><img loading="lazy" src="assets/photos/suite-terrazzo-privato.jpg" alt="Il terrazzo privato della Suite con tavolino in mosaico"><figcaption class="house-cap"><b>Terrazzo privato</b><span>Solo per la Suite</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ───────────── Recensioni ───────────── -->
+  <section class="sec" id="recensioni" aria-labelledby="rec-title">
+    <div class="sec__head reveal">
+      <span class="eyebrow">Recensioni</span>
+      <h2 class="h2" id="rec-title">Dicono di <em class="gold">noi.</em></h2>
+    </div>
+    <div class="scores reveal">
+      <div class="score-tile score-tile--main"><span class="score-tile__src">Booking.com</span><span class="score-tile__val">9,8<small>/10</small></span><span class="score-tile__meta">Eccezionale · 23 recensioni</span></div>
+      <div class="score-tile"><span class="score-tile__src">Google</span><span class="score-tile__val">5,0<small>/5</small></span><span class="score-tile__meta">32 recensioni</span></div>
+      <div class="score-tile"><span class="score-tile__src">Airbnb</span><span class="score-tile__val">4,67<small>/5</small></span><span class="score-tile__meta">3 recensioni</span></div>
+    </div>
+    <dl class="subscores reveal" aria-label="Punteggi per categoria su Booking.com"><div><dt>Staff</dt><dd>10</dd></div><div><dt>Pulizia</dt><dd>10</dd></div><div><dt>Comfort</dt><dd>10</dd></div><div><dt>Qualità/prezzo</dt><dd>9,9</dd></div><div><dt>Servizi</dt><dd>9,7</dd></div><div><dt>Posizione</dt><dd>9,3</dd></div></dl>
+    <span class="themes-label">Cosa citano gli ospiti</span>
+    <ul class="themes reveal"><li>Ospitalità</li><li>Aperitivo di benvenuto</li><li>Colazione abbondante</li><li>Pulizia</li><li>Consigli sulla zona</li><li>Idromassaggio</li></ul>
+    <p class="source-note">Punteggi pubblici rilevati a novembre 2026 su Booking.com, Google e Airbnb.</p>
+  </section>
+
+  <!-- ───────────── Prima di partire: tre schede ───────────── -->
+  <section class="sec" id="utili" aria-labelledby="utili-title" style="padding-top:1rem">
+    <div class="sec__head reveal">
+      <span class="eyebrow">Prima di partire</span>
+      <h2 class="h2" id="utili-title">Tutto quello che <em class="gold">ti serve.</em></h2>
+    </div>
+    <div class="hub reveal">
+      <button class="hub__card pressable" data-open-sheet="dintorni" aria-haspopup="dialog"><span class="hub__ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="hub__txt"><b>Dintorni</b><small>Pompei a 12 minuti, Ravello a 33</small></span><svg class="hub__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      <button class="hub__card pressable" data-open-sheet="info" aria-haspopup="dialog"><span class="hub__ico"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span class="hub__txt"><b>Informazioni per l'arrivo</b><small>Check-in dalle 14:00 · check-out entro le 10:00</small></span><svg class="hub__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      <button class="hub__card pressable" data-open-sheet="contatti" aria-haspopup="dialog"><span class="hub__ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="hub__txt"><b>Contatti</b><small>WhatsApp, telefono ed email · rispondiamo entro un'ora</small></span><svg class="hub__go" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <a href="#top" class="wordmark" aria-label="B&amp;B Milù">
+    <svg class="crown" aria-hidden="true"><use href="#crown"/></svg>
+    <span class="name" aria-hidden="true">Mil<span class="u">u</span></span>
+    <span class="sub" aria-hidden="true">Bed &amp; Breakfast</span>
+  </a>
+  <p>Via Cimitero 44 · 84010 Sant'Egidio del Monte Albino (SA)</p>
+  <p>CIN IT065130C1GWN6SV55 · CUSR 15065130EXTF88U</p>
+  <nav aria-label="Note legali"><a href="#" data-demo="Privacy policy da redigere">Privacy</a><a href="#" data-demo="Cookie policy da redigere">Cookie</a><a href="#" data-demo="Condizioni di prenotazione da redigere">Condizioni</a></nav>
+  <p>© 2026 B&amp;B Milù</p>
+</footer>
+</div>
+
+<!-- ───────────── Barra prenotazione ───────────── -->
+<div class="bookbar" id="bookbar" aria-hidden="true">
+  <div class="bookbar__price"><b>da 70 €</b> <span style="color:rgba(243,236,226,.78);font-size:.85rem">/ notte</span><small>Colazione inclusa · prenotazione diretta</small></div>
+  <button class="btn btn--gold pressable" data-open-booking tabindex="-1">Prenota</button>
+</div>
+
+<!-- ───────────── Foglio: camera ───────────── -->
+<div class="sheet" id="roomSheet" hidden>
+  <div class="sheet__scrim" data-dismiss></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="roomTitle" tabindex="-1">
+    <div class="sheet__grip" data-grip>
+      <div class="sheet__title"><h2 id="roomTitle">Camera</h2><button class="icon-btn pressable" data-dismiss aria-label="Chiudi"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="sheet__body" id="roomBody"></div>
+    <div class="sheet__foot">
+      <div class="price-big" id="roomPrice"></div>
+      <button class="btn btn--gold pressable" id="roomBook">Prenota</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Foglio: prenotazione ───────────── -->
+<div class="sheet" id="bookSheet" hidden>
+  <div class="sheet__scrim" data-dismiss></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="bookTitle" tabindex="-1">
+    <div class="sheet__grip" data-grip>
+      <div class="sheet__title"><h2 id="bookTitle">Prenota il tuo soggiorno</h2><button class="icon-btn pressable" data-dismiss aria-label="Chiudi"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="sheet__body" id="bookBody">
+      <div class="step">
+        <div class="step__label"><b>Date</b><span id="dateLabel">Scegli l'arrivo</span></div>
+        <div class="cal-nav">
+          <button class="icon-btn pressable" id="calPrev" aria-label="Mese precedente"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <h3 id="calMonth"></h3>
+          <button class="icon-btn pressable" id="calNext" aria-label="Mese successivo"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div class="step">
+        <div class="step__label"><b>Ospiti</b><span id="guestLabel">2 adulti</span></div>
+        <div class="stepper"><div>Adulti<small>Dai 13 anni in su</small></div><div class="stepper__ctrl"><button class="pressable" data-step="adults:-1" aria-label="Meno adulti">−</button><span id="adults">2</span><button class="pressable" data-step="adults:1" aria-label="Più adulti">+</button></div></div>
+        <div class="stepper"><div>Bambini<small>0–12 anni</small></div><div class="stepper__ctrl"><button class="pressable" data-step="kids:-1" aria-label="Meno bambini">−</button><span id="kids">0</span><button class="pressable" data-step="kids:1" aria-label="Più bambini">+</button></div></div>
+      </div>
+      <div class="step">
+        <div class="step__label"><b>Camera</b><span id="roomLabel">Scegli</span></div>
+        <div id="roomOpts" role="group" aria-label="Camera"></div>
+        <div class="direct-note"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="directNote">Prenoti direttamente con noi: conferma immediata, nessun intermediario e contatto diretto con chi ti ospita. Calendario sincronizzato con Airbnb e Booking.</span></div>
+        <p class="stay-times">Check-in dalle 14:00 · check-out entro le 10:00 · nelle festività +10 € a notte · minimo 3 notti a Natale, Pasqua e Ferragosto · imposta di soggiorno in struttura</p>
+        <a class="help-link" id="waHelp" href="https://wa.me/393348347465" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Hai domande? Scrivici su WhatsApp</a>
+        <p class="preview-flag" id="previewFlag">Anteprima: al lancio disponibilità e pagamento arrivano dal booking engine del channel manager proposto (Octorate), sincronizzato con Airbnb e Booking.</p>
+      </div>
+    </div>
+    <div class="sheet__foot">
+      <div class="price-big" id="bookTotal"><b>—</b><small>Scegli date e camera</small></div>
+      <button class="btn btn--gold pressable" id="bookGo" disabled>Continua</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Foglio: Dintorni ───────────── -->
+<div class="sheet" id="placesSheet" hidden>
+  <div class="sheet__scrim" data-dismiss></div>
+  <div class="sheet__panel paper" role="dialog" aria-modal="true" aria-labelledby="dint-title" tabindex="-1">
+    <div class="sheet__grip" data-grip>
+      <div class="sheet__title"><h2 id="dint-title">Dintorni</h2><button class="icon-btn pressable" data-dismiss aria-label="Chiudi"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="sheet__body">
+      <p class="sheet-claim">Al centro della <em class="gold">Campania più bella.</em></p>
+      <p class="lede">Pompei a 12 minuti, Costiera amalfitana ad appena mezz'ora dal Valico di Chiunzi, Salerno a 25 minuti per vedere a Natale le Luci d'Artista. Tempi in auto senza traffico.</p>
+      <ul class="places" id="places"></ul>
+      <div class="story">
+        <span class="eyebrow">Terra di San Marzano</span>
+        <h3 id="storyTitle">Nella terra dell'oro rosso</h3>
+        <p id="storyText">Sant'Egidio è interamente nella zona DOP del pomodoro San Marzano dell'Agro Sarnese-Nocerino. A un chilometro, l'Abbazia di Santa Maria Maddalena in Armillis custodisce un polittico del 1543. Da qui, attraverso il Valico di Chiunzi, la strada scende verso Ravello.</p>
+      </div>
+      <div class="story">
+        <span class="eyebrow">I consigli di Ivan</span>
+        <ul class="tips">
+          <li><b>Agriturismo La Grotta</b>, a Corbara: si mangia dentro una vera grotta.</li>
+          <li><b>Pizzeria da Valerio</b>, vicino al B&amp;B.</li>
+        </ul>
+        <span class="eyebrow tips-h">Da segnare in calendario</span>
+        <ul class="tips">
+          <li><b>Madonna delle Galline</b>, a Pagani: la settimana dopo Pasqua.</li>
+          <li><b>Cortili della Storia</b>: rievocazione medievale e rinascimentale, dopo metà settembre.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Foglio: Informazioni per l'arrivo ───────────── -->
+<div class="sheet" id="infoSheet" hidden>
+  <div class="sheet__scrim" data-dismiss></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
+    <div class="sheet__grip" data-grip>
+      <div class="sheet__title"><h2 id="info-title">Informazioni per l'arrivo</h2><button class="icon-btn pressable" data-dismiss aria-label="Chiudi"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="sheet__body">
+      <p class="sheet-claim">Tutto chiaro, <em class="gold">prima di partire.</em></p>
+      <div class="facts">
+        <div class="fact"><span>Check-in</span><b>dalle 14:00</b><small>Anche più tardi, se ci avvisi</small></div>
+        <div class="fact"><span>Check-out</span><b>entro le 10:00</b></div>
+        <div class="fact"><span>Colazione</span><b>inclusa</b><small>In camera, dalle 8 alle 12</small></div>
+        <div class="fact"><span>Parcheggio</span><b>gratuito</b><small>10 posti auto</small></div>
+        <div class="fact"><span>Wi-Fi</span><b>incluso</b></div>
+        <div class="fact"><span>Culla</span><b>gratuita</b><small>Per bimbi da 0 a 3 anni</small></div>
+        <div class="fact fact--wide"><span>Imposta di soggiorno</span><b id="taxFact">1,50 € a persona per notte</b><small id="taxNote">Massimo 5 notti consecutive · esenti i minori di 14 anni · si paga in struttura, all'arrivo</small></div>
+        <div class="fact fact--wide"><span>Accoglienza</span><b>Di persona, all'arrivo</b><small>Serve un documento d'identità per ogni ospite: l'identificazione di persona è prevista dalla legge</small></div>
+        <div class="fact fact--wide"><span>Prenotazione</span><b>Caparra del 40%</b><small>Cancellazione gratuita fino a 10 giorni prima dell'arrivo · tariffa non rimborsabile con il 10% di sconto · paghi con carta, bonifico o in struttura</small></div>
+        <div class="fact fact--wide"><span>Soggiorno minimo</span><b>3 notti nei periodi di festa</b><small>Settimana di Natale e Capodanno · Pasqua e il weekend successivo · settimana di Ferragosto · nelle festività +10 € a notte</small></div>
+        <div class="fact fact--wide"><span>Regole della casa</span><b>Animali benvenuti</b><small>Senza supplemento · bambini di ogni età · fumo solo all'aperto · silenzio dalle 00:00 alle 06:00</small></div>
+      </div>
+      <div class="cin"><span>Codice identificativo nazionale (CIN)</span><code>IT065130C1GWN6SV55</code></div>
+      <div class="cin" style="margin-top:.6rem"><span>Codice regionale Campania (CUSR)</span><code>15065130EXTF88U</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Foglio: Contatti ───────────── -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheet__scrim" data-dismiss></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="cont-title" tabindex="-1">
+    <div class="sheet__grip" data-grip>
+      <div class="sheet__title"><h2 id="cont-title">Contatti</h2><button class="icon-btn pressable" data-dismiss aria-label="Chiudi"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <div class="sheet__body">
+      <p class="sheet-claim">Scrivici: <em class="gold">di solito rispondiamo entro un'ora.</em></p>
+      <div class="contact-grid">
+        <a class="contact pressable" href="https://wa.me/393348347465" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>WhatsApp</b><small>Risposta rapida</small></span></a>
+        <a class="contact pressable" href="tel:+393348347465"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><b>Chiama</b><small>334 834 7465</small><small>Giorno e notte</small></span></a>
+        <a class="contact pressable" href="mailto:bedandbreakfastmilu@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b>Email</b><small>Preventivi e gruppi</small></span></a>
+        <a class="contact pressable" href="https://www.google.com/maps/search/?api=1&amp;query=Mil%C3%B9+B%26B+Via+Cimitero+44+Sant%27Egidio+del+Monte+Albino" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Come arrivare</b><small>Via Cimitero 44</small><small>Parcheggio davanti</small></span></a>
+      </div>
+      <div class="host">
+        <span class="eyebrow">Il tuo host</span>
+        <h3>Ivan</h3>
+        <p>Giovane, accogliente e sempre disponibile, con tanta voglia di farti vivere un'esperienza indimenticabile. Al tuo arrivo ti aspettiamo fuori, davanti al parcheggio.</p>
+        <small>Parla italiano e inglese</small>
+      </div>
+      <!-- Handle come scritti dal titolare nel questionario: verificarli prima del lancio (Instagram "bedamd"?). Facebook: handle non indicato. -->
+      <div class="social">
+        <a class="pressable" href="https://www.instagram.com/milubedandbreakfast_/" target="_blank" rel="noopener">Instagram</a>
+        <a class="pressable" href="https://www.tiktok.com/@milu.bedandbreakfast" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr" id="bookStatus" aria-live="polite"></p>
+
+<script src="assets/milu-data.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ───────────── Dati (foto del titolare, ottimizzate in assets/photos) ───────────── */
+const img = (name, w = 1600) => `assets/photos/${name}${w <= 480 ? '-sm' : ''}.jpg`;
+
+// Camere e spazi comuni: in assets/milu-data.js
+// se il file dei dati non arriva, la pagina resta utilizzabile (senza camere) invece di bloccarsi
+if (!window.MILU_DATA) console.error('assets/milu-data.js non caricato');
+const { ROOMS, AREAS, PHOTO_ALT = {} } = window.MILU_DATA || { ROOMS: [], AREAS: [] };
+
+const PLACES = [
+  { name: 'Pompei Scavi', note: 'Parco archeologico', time: '12 min', km: '12 km' },
+  { name: 'Ravello', note: 'Dal Valico di Chiunzi', time: '33 min', km: '20 km' },
+  { name: 'Amalfi', note: 'Dal Valico di Chiunzi', time: '41 min', km: '28 km' },
+  { name: 'Positano', note: 'Costiera Amalfitana', time: '53 min', km: '40 km' },
+  { name: 'Sentiero degli Dei', note: 'Partenza da Bomerano, Agerola', time: '30 min', km: '25 km' },
+  { name: 'Napoli', note: 'Centro storico', time: '34 min', km: '37 km' },
+  { name: 'Salerno', note: 'Lungomare e centro', time: '25 min', km: '24 km' },
+  { name: 'Stazione di Pagani', note: 'Treni per Napoli, Pompei, Salerno', time: '5 min', km: '3,4 km' }
+];
+
+/* ───────────── Fisica: molla (response + damping ratio, come Apple) ───────────── */
+function spring({ from, to, velocity = 0, response = 0.4, damping = 1, restDelta = 0.4, restSpeed = 4, onUpdate, onRest }) {
+  const k = Math.pow((2 * Math.PI) / response, 2);  // rigidità (massa = 1)
+  const c = (4 * Math.PI * damping) / response;      // smorzamento
+  let x = from, v = velocity, last = performance.now(), raf = 0, stopped = false;
+  const tick = (now) => {
+    if (stopped) return;
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.1)); last = now;   // 6 sottopassi: stabile anche a frame lenti, senza "slow motion"
+    const n = 6, h = dt / n;
+    for (let i = 0; i < n; i++) { const a = -k * (x - to) - c * v; v += a * h; x += v * h; }
+    if (Math.abs(v) < restSpeed && Math.abs(x - to) < restDelta) { x = to; v = 0; onUpdate(x, v); stopped = true; onRest && onRest(); return; }
+    onUpdate(x, v);
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return { stop() { stopped = true; cancelAnimationFrame(raf); }, get value() { return x; }, get velocity() { return v; } };
+}
+// Proiezione del momento (funzione Apple, decelerationRate 0.998)
+const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);
+// Rubber-band ai bordi
+const rubber = (over, dim, c = 0.55) => (over * dim * c) / (dim + c * Math.abs(over));
+
+/* ───────────── Feedback alla pressione (pointerdown, non click) ───────────── */
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.pressable'); if (!el) return;
+  el.classList.add('is-pressed');
+  const up = () => { el.classList.remove('is-pressed'); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}, { passive: true });
+
+/* ───────────── Toast ───────────── */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+$$('[data-demo]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); toast('Anteprima · ' + a.dataset.demo); }));
+$('#langBtn').addEventListener('click', () => toast('Anteprima · inglese, tedesco, francese e spagnolo previsti al lancio'));
+const WA = '393348347465';
+
+/* ───────────── Barra superiore: il materiale si "materializza" con lo scroll ───────────── */
+const topbar = $('#topbar');
+function onScrollTop() {
+  const p = Math.max(0, Math.min(1, (scrollY - 40) / 160));
+  topbar.style.setProperty('--tb-mat', p.toFixed(3));
+  topbar.style.setProperty('--tb-blur', (p * 22).toFixed(1) + 'px');
+  topbar.style.setProperty('--tb-scale', (1.02 - 0.02 * p).toFixed(4));
+}
+addEventListener('scroll', onScrollTop, { passive: true }); onScrollTop();
+
+/* ───────────── Menu popover (nasce dal pulsante che lo apre) ───────────── */
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+let menuAnim = null, menuOpen = false, menuVal = 0;
+function setMenu(v) { menuVal = v; menu.style.transform = `scale(${0.85 + 0.15 * v})`; menu.style.opacity = Math.max(0, Math.min(1, v)); menu.style.visibility = v > 0.001 ? 'visible' : 'hidden'; }
+function toggleMenu(open = !menuOpen) {
+  menuOpen = open; menu.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open);
+  const v0 = menuAnim ? menuAnim.velocity : 0; menuAnim && menuAnim.stop();
+  if (reduceMotion.matches) { setMenu(open ? 1 : 0); return; }
+  menuAnim = spring({ from: menuVal, to: open ? 1 : 0, velocity: v0, response: open ? 0.32 : 0.24, damping: 1, restDelta: 0.001, restSpeed: 0.01, onUpdate: setMenu, onRest: () => { menuAnim = null; } });
+}
+setMenu(0);
+menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggleMenu(false); });
+document.addEventListener('click', (e) => { if (menuOpen && !menu.contains(e.target)) toggleMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen) { toggleMenu(false); menuBtn.focus(); } });
+
+/* ───────────── Rivelazione allo scroll ───────────── */
+const io = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* ───────────── Camere: carosello ───────────── */
+const rail = $('#roomRail');
+rail.innerHTML = ROOMS.map((r, i) => `
+  <div class="rail__item" role="listitem"><button class="room-card pressable" data-room="${r.id}" aria-label="${r.name}: ${r.tag}, ${r.specs.slice(0, 2).join(', ')}, ${r.price ? `da ${r.price} euro a notte` : 'in arrivo'}">
+    <img loading="${i ? 'lazy' : 'eager'}" alt="" src="${img(r.cover)}">
+    <span class="room-card__body"><span class="room-card__tag">${r.tag}</span><span class="h3">${r.name}</span>
+    <span class="room-card__meta"><span>${r.specs.slice(0, 2).join(' · ')}</span><span class="room-card__price">${r.price ? `da <b>${r.price} €</b>` : '<b>In arrivo</b>'}</span></span></span>
+  </button></div>`).join('');
+const cards = [...rail.children];
+const dots = $('#railDots'); dots.innerHTML = cards.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+rail.addEventListener('scroll', () => {
+  const w = cards[1].offsetLeft - cards[0].offsetLeft;
+  const i = Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / w)));
+  $('#railCount').textContent = `${i + 1} / ${cards.length}`;
+  [...dots.children].forEach((d, j) => d.classList.toggle('on', i === j));
+}, { passive: true });
+rail.addEventListener('click', (e) => { const b = e.target.closest('[data-room]'); if (b) openRoom(b.dataset.room, b); });
+// dati delle camere non caricati: si dice e si rimanda a WhatsApp, invece di lasciare controlli muti
+if (!ROOMS.length) {
+  $('.rail-meta').style.display = 'none';
+  rail.innerHTML = `<p class="room-text">Le schede delle camere non si sono caricate. <a href="https://wa.me/393348347465">Scrivici su WhatsApp</a>.</p>`;
+  $$('#bathRail [data-room]').forEach(b => { b.disabled = true; });
+}
+$('#bathRail').addEventListener('click', (e) => { const b = e.target.closest('[data-room]'); if (b) openRoom(b.dataset.room, b, +b.dataset.index || 0); });
+
+/* ───────────── Dintorni ───────────── */
+function renderPlaces(list) {
+  $('#places').innerHTML = list.map(p => `<li><span class="name">${p.name}<small>${p.note}</small></span><span class="time">${p.time}${p.km ? `<small>${p.km}</small>` : ''}</span></li>`).join('');
+}
+renderPlaces(PLACES);
+
+/* ───────────── Fogli: trascinabili, interrompibili, a molla ───────────── */
+const page = $('#page');
+const bookbar = $('#bookbar');
+const stack = [];
+
+class Sheet {
+  constructor(root) {
+    this.root = root; this.panel = $('.sheet__panel', root); this.scrim = $('.sheet__scrim', root);
+    this.y = 0; this.h = 1; this.isOpen = false; this.anim = null; this.push = 0; this.trigger = null; this.drag = null;
+    $$('[data-dismiss]', root).forEach(b => b.addEventListener('click', () => this.close()));
+    const grip = $('[data-grip]', root);
+    grip.addEventListener('pointerdown', (e) => this.down(e));
+    grip.addEventListener('pointermove', (e) => this.move(e));
+    grip.addEventListener('pointerup', (e) => this.up(e));
+    grip.addEventListener('pointercancel', (e) => this.up(e));
+  }
+  progress() { return Math.max(0, Math.min(1, 1 - this.y / this.h)); }
+  render() {
+    const back = this.push;
+    this.panel.style.transform = `translate3d(0, ${(this.y - back * 10).toFixed(2)}px, 0) scale(${(1 - back * 0.06).toFixed(4)})`;
+    this.panel.style.setProperty('--dim', (back * 0.35).toFixed(3));
+    this.scrim.style.opacity = (this.progress() * (stack[0] === this ? 1 : 0.5)).toFixed(3);
+    onStackProgress();
+  }
+  set(y) { this.y = y; this.render(); }
+  animateTo(target, { velocity = 0, damping = 1, response = 0.4, onRest } = {}) {
+    this.anim && this.anim.stop(); this.anim = null; clearTimeout(this.rmT);
+    if (reduceMotion.matches) {
+      // movimento ridotto: dissolvenza al posto della traslazione
+      const closing = target >= this.h;
+      if (!closing) this.set(target);
+      this.panel.style.transition = 'opacity 200ms ease'; this.panel.style.opacity = closing ? 0 : 1;
+      this.rmT = setTimeout(() => { this.panel.style.transition = ''; if (closing) this.set(target); onRest && onRest(); }, 210);
+      return;
+    }
+    this.anim = spring({ from: this.y, to: target, velocity, damping, response, onUpdate: (x) => this.set(x), onRest: () => { this.anim = null; onRest && onRest(); } });
+  }
+  open(trigger) {
+    this.trigger = trigger || document.activeElement;
+    const wasHidden = this.root.hidden;
+    this.root.hidden = false;
+    if (wasHidden) { this.panel.style.opacity = reduceMotion.matches ? 0 : 1; this.h = this.panel.getBoundingClientRect().height || innerHeight; this.set(this.h); }
+    if (!stack.includes(this)) stack.push(this);
+    if (menuOpen) toggleMenu(false);
+    [page, topbar, bookbar, menu].forEach(el => { el.inert = true; });
+    stack.forEach(s => { s.root.inert = s !== this; });
+    this.isOpen = true; document.documentElement.classList.add('locked');
+    this.animateTo(0, { response: 0.42, damping: 1, velocity: this.anim ? this.anim.velocity : 0 });
+    setTimeout(() => this.panel.focus({ preventScroll: true }), 60);
+  }
+  close(velocity = 0) {
+    if (!this.isOpen) return;
+    this.isOpen = false;
+    this.animateTo(this.h, { velocity, response: 0.36, damping: 1, onRest: () => {
+      this.root.hidden = true; this.push = 0;
+      const i = stack.indexOf(this); if (i > -1) stack.splice(i, 1);
+      if (stack.length) stack[stack.length - 1].root.inert = false;
+      else { [page, topbar, bookbar, menu].forEach(el => { el.inert = false; }); document.documentElement.classList.remove('locked'); }
+      onStackProgress();
+      if (this.trigger && this.trigger.isConnected && this.trigger.focus) this.trigger.focus({ preventScroll: true });
+    } });
+  }
+  down(e) {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    const interrupting = !!this.anim;
+    this.anim && this.anim.stop(); this.anim = null; clearTimeout(this.rmT);   // presa al volo: si riparte dal valore sullo schermo
+    if (interrupting) this.isOpen = true;   // un foglio afferrato mentre si chiude torna "presentato"
+    e.currentTarget.setPointerCapture(e.pointerId);
+    this.drag = { id: e.pointerId, startY: e.clientY, offset: e.clientY - this.y, active: interrupting, samples: [{ t: e.timeStamp, y: this.y }] };
+  }
+  move(e) {
+    const d = this.drag; if (!d || d.id !== e.pointerId) return;
+    if (!d.active) { if (Math.abs(e.clientY - d.startY) < 8) return; d.active = true; d.offset = e.clientY - this.y; } // isteresi
+    let y = e.clientY - d.offset;
+    if (y < 0) y = Math.max(-rubber(-y, this.h), -150);   // oltre il bordo: resistenza progressiva
+    this.set(y);
+    d.samples.push({ t: e.timeStamp, y }); while (d.samples.length > 2 && e.timeStamp - d.samples[0].t > 100) d.samples.shift();
+  }
+  up(e) {
+    const d = this.drag; if (!d || d.id !== e.pointerId) return; this.drag = null;
+    if (!d.active) { if (this.y !== 0) this.animateTo(0); return; }
+    d.samples.push({ t: e.timeStamp, y: this.y });   // il rilascio conta: drag, pausa, rilascio = velocità ~0
+    while (d.samples.length > 2 && e.timeStamp - d.samples[0].t > 100) d.samples.shift();
+    const a = d.samples[0], b = d.samples[d.samples.length - 1];
+    const v = e.type === 'pointercancel' ? 0 : (b.t > a.t ? ((b.y - a.y) / (b.t - a.t)) * 1000 : 0);   // px/s
+    const landing = this.y + project(v);                           // dove sta andando il gesto
+    if (landing > this.h * 0.45) this.close(v);
+    else { this.isOpen = true; this.animateTo(0, { velocity: v, damping: Math.abs(v) > 400 ? 0.82 : 1, response: 0.38 }); } // rimbalzo solo se c'era slancio
+  }
+}
+
+// la pagina arretra mentre il primo foglio sale; il foglio sotto arretra quando se ne apre un secondo
+function onStackProgress() {
+  const base = stack[0], top = stack[stack.length - 1];
+  const p = base ? base.progress() : 0;
+  if (p > 0.0005) {
+    if (!page.classList.contains('is-back')) { page.style.transformOrigin = `50% ${scrollY + innerHeight * 0.5}px`; page.classList.add('is-back'); }
+    page.style.transform = reduceMotion.matches ? '' : `scale(${(1 - 0.06 * p).toFixed(4)})`;
+    page.style.opacity = (1 - 0.3 * p).toFixed(3);
+  } else if (page.classList.contains('is-back')) { page.classList.remove('is-back'); page.style.transform = ''; page.style.opacity = ''; }
+  topbar.style.opacity = (1 - p).toFixed(3); topbar.style.pointerEvents = p > 0.5 ? 'none' : '';
+  bookbarRender(p);
+  if (stack.length > 1) {
+    const under = stack[stack.length - 2]; const pt = top.progress();
+    if (Math.abs(under.push - pt) > 0.001) { under.push = pt; under.render(); }
+  }
+}
+
+/* ───────────── Barra prenotazione: entra quando la CTA dell'hero esce ───────────── */
+let barShown = 0, barAnim = null, barVal = 0;
+function bookbarRender(sheetP = (stack[0] ? stack[0].progress() : 0)) {
+  // il foglio "nasce" dalla barra: mentre sale, la barra scende
+  const hide = Math.max(1 - barVal, sheetP);
+  bookbar.style.transform = `translateY(calc(${hide.toFixed(4)} * (100% + 2rem + var(--safe-b))))`;
+  bookbar.style.visibility = hide > 0.999 ? 'hidden' : '';
+}
+function setBar(show) {
+  if (show === barShown) return; barShown = show;
+  bookbar.setAttribute('aria-hidden', String(!show)); $('button', bookbar).tabIndex = show ? 0 : -1;
+  const v0 = barAnim ? barAnim.velocity : 0; barAnim && barAnim.stop();
+  if (reduceMotion.matches) { barVal = show ? 1 : 0; bookbarRender(); return; }
+  barAnim = spring({ from: barVal, to: show ? 1 : 0, velocity: v0, response: 0.45, damping: 1, restDelta: 0.001, restSpeed: 0.01, onUpdate: (x) => { barVal = x; bookbarRender(); }, onRest: () => { barAnim = null; } });
+}
+new IntersectionObserver(([en]) => setBar(!en.isIntersecting && en.boundingClientRect.top < 0 ? 1 : 0)).observe($('#heroCtas'));
+
+const roomSheet = new Sheet($('#roomSheet'));
+const bookSheet = new Sheet($('#bookSheet'));
+// Dintorni, Informazioni per l'arrivo, Contatti: fogli a parte, aperti dai riquadri, dal menu o dall'indirizzo
+const INFO_SHEETS = { dintorni: new Sheet($('#placesSheet')), info: new Sheet($('#infoSheet')), contatti: new Sheet($('#contactSheet')) };
+$$('[data-open-sheet]').forEach(b => b.addEventListener('click', (e) => INFO_SHEETS[b.dataset.openSheet].open(e.currentTarget)));
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const k = a.getAttribute('href').slice(1); if (!INFO_SHEETS[k]) return;
+  e.preventDefault(); INFO_SHEETS[k].open(a.closest('#menu') ? menuBtn : a);   // dal menu, alla chiusura il fuoco torna al pulsante del menu
+});
+
+/* ───────────── Foglio camera ───────────── */
+let currentRoom = null;
+function openRoom(id, trigger, start = 0) {
+  const r = ROOMS.find(x => x.id === id) || AREAS.find(x => x.id === id); if (!r) return; currentRoom = r;
+  $('#roomTitle').textContent = r.name;
+  $('#roomBody').innerHTML = `
+    <div class="gallery-wrap"><div class="gallery" id="gal" role="region" aria-label="Foto ${r.name}" tabindex="0">${r.gallery.map((g, i) => `<img src="${img(g)}" alt="${r.name}: ${PHOTO_ALT[g] || `foto ${i + 1} di ${r.gallery.length}`}" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('')}</div>
+    <span class="gallery-count" id="galCount">1 / ${r.gallery.length}</span></div>
+    <span class="eyebrow">${r.tag}</span>
+    <div class="room-specs">${r.specs.map(s => `<span>${s}</span>`).join('')}</div>
+    <p class="room-text">${r.text}</p>
+    <ul class="feature-list">${r.features.map(f => `<li><svg aria-hidden="true"><use href="#i-check"/></svg>${f}</li>`).join('')}</ul>`;
+  const gal = $('#gal');
+  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); gal.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * gal.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); } });
+  gal.addEventListener('scroll', () => { if (!gal.isConnected || !gal.clientWidth) return; $('#galCount').textContent = `${Math.round(gal.scrollLeft / gal.clientWidth) + 1} / ${r.gallery.length}`; }, { passive: true });
+  if (r.area) {
+    $('#roomPrice').innerHTML = `<b>Incluso</b><small>a disposizione di tutti gli ospiti</small>`;
+    $('#roomBook').style.display = 'none';
+  } else {
+    $('#roomPrice').innerHTML = r.price ? `<b>da ${r.price} €</b><small>a notte · colazione inclusa</small>` : `<b>In arrivo</b><small>nome e prezzi in definizione</small>`;
+    $('#roomBook').style.display = ''; $('#roomBook').disabled = !r.price; $('#roomBook').textContent = r.price ? 'Prenota' : 'Presto prenotabile';
+  }
+  $('#roomBody').scrollTop = 0;
+  roomSheet.open(trigger);
+  if (start) { gal.scrollLeft = start * gal.clientWidth; $('#galCount').textContent = `${start + 1} / ${r.gallery.length}`; }
+}
+$('#roomBook').addEventListener('click', (e) => {
+  booking.room = currentRoom.id;
+  if (currentRoom.guests < booking.adults + booking.kids) { booking.adults = Math.min(booking.adults, currentRoom.guests); booking.kids = Math.min(booking.kids, currentRoom.guests - booking.adults); }
+  renderBooking(); bookSheet.open(e.currentTarget);
+});
+
+/* ───────────── Apertura: logo, le 4 caselle delle camere, poi la vista 3D della camera scelta ───────────── */
+const intro = $('#intro'), introStage = $('#introStage'), ilPanel = $('#ilPanel'), ilBottom = $('#ilBottom'), ilRoom = $('#ilRoom');
+// model: la camera in 3D (geometria della sola camera + il suo rendering realistico; Suite e Smeraldo con il loro spazio esterno). poster: il rendering, mentre arriva. card: foto vera per la casella.
+const IL_ROOMS = [
+  { id: 'suite', room: 'suite', model: 'assets/tour/3d/suite.js', crop: [0, 0.036, 0.9269, 1], aspect: 1, poster: 'assets/tour/3d/suite.jpg', label: 'della Suite con il suo terrazzo privato', card: 'assets/tour/carte/suite.jpg' },
+  { id: 'corallo', room: 'familiare', model: 'assets/tour/3d/corallo.js', crop: [0, 0.0225, 1, 0.8517], aspect: 0.5625, poster: 'assets/tour/3d/corallo.jpg', label: 'della camera Corallo', card: 'assets/tour/carte/corallo.jpg' },
+  { id: 'deluxe', room: 'deluxe', model: 'assets/tour/3d/deluxe.js', crop: [0, 0.03, 1, 0.8421], aspect: 0.5625, poster: 'assets/tour/3d/deluxe.jpg', label: 'della Camera Deluxe', card: 'assets/tour/carte/deluxe.jpg' },
+  { id: 'smeraldo', room: 'giardino', model: 'assets/tour/3d/smeraldo.js', crop: [0.0133, 0.0503, 0.9025, 1], aspect: 1, poster: 'assets/tour/3d/smeraldo.jpg', label: 'della Smeraldo con il suo cortile privato', card: 'assets/tour/carte/smeraldo.jpg' }
+].filter((r) => ROOMS.some((x) => x.id === r.room));
+const roomOf = (r) => ROOMS.find((x) => x.id === r.room);
+const shortName = (r) => roomOf(r).name.replace(/^Camera /, '');
+const byId = (id) => IL_ROOMS.find((x) => x.id === id);
+$('#ilCarTrack').innerHTML = IL_ROOMS.map((r) => { const x = roomOf(r);
+  return `<li class="rcar__item" data-room="${r.id}"><button class="rcard" type="button" data-room="${r.id}" aria-label="${x.name}: ${x.tag}${x.price ? `, da ${x.price} euro a notte` : ''}. Apri la camera in 3D"><img class="rcard__img" src="${r.card}" alt="" decoding="async" draggable="false"><span class="rcard__body" aria-hidden="true"><span class="rcard__tag">${x.tag}</span><span class="rcard__name">${shortName(r)}</span>${x.price ? `<span class="rcard__price">da ${x.price} € a notte</span>` : ''}</span></button></li>`; }).join('');
+$('#ilRoomNav').innerHTML = IL_ROOMS.map((r) => `<button type="button" class="pressable" data-room="${r.id}" aria-current="false">${shortName(r)}</button>`).join('');
+
+// animazioni interrompibili: ogni nuova parte da dove si trova la precedente
+const RUN = new WeakMap();
+function run(el, prop, frames, opts) {
+  const m = RUN.get(el) || {}; RUN.set(el, m);
+  const prev = m[prop];
+  if (prev) { try { prev.commitStyles(); } catch (_) {} prev.cancel(); }
+  if (frames[0][prop] == null) frames[0][prop] = getComputedStyle(el)[prop];
+  const a = el.animate(frames, { fill: 'forwards', ...opts }); m[prop] = a;
+  a.finished.then(() => { if (m[prop] === a) { try { a.commitStyles(); } catch (_) {} a.cancel(); m[prop] = null; } }).catch(() => {});
+  return a;
+}
+function stop(el, prop, value) { const m = RUN.get(el); if (m && m[prop]) { m[prop].cancel(); m[prop] = null; } el.style[prop] = value; }
+
+/* ── il carosello: scorre da sinistra a destra, si trascina con lo slancio, si ferma sotto il mouse o col focus ── */
+const ilCar = $('#ilCar'), carItems = $$('.rcar__item', ilCar);
+const car = { off: 0, v: 0, auto: 24, drag: null, goal: null, tau: .3, hold: false, focus: false, paused: false, visible: true, raf: 0, last: 0, S: 1, L: 1, W: 1, moved: false };
+function carMeasure() {
+  car.W = ilCar.clientWidth || innerWidth;
+  const cw = carItems.length ? carItems[0].offsetWidth : 180;
+  // l'anello è sempre più largo della scena, così una casella non salta mai da un lato all'altro sotto gli occhi
+  const prevL = car.L; car.S = Math.max(cw + Math.max(12, cw * .1), (car.W + 2 * cw) / Math.max(1, carItems.length)); car.L = car.S * Math.max(1, carItems.length);
+  if (prevL > 1 && prevL !== car.L) car.off *= car.L / prevL;           // stessa posizione sull'anello dopo un ridimensionamento
+}
+// posizione della casella i: 0 = al centro; le caselle girano su un anello lungo L
+const carX = (i) => { const p = ((car.off + i * car.S) % car.L + car.L) % car.L; return p - car.L / 2; };
+function carRender() {
+  const span = Math.max(1, car.W * .62);
+  carItems.forEach((li, i) => {
+    const x = carX(i), a = Math.max(-1.25, Math.min(1.25, x / span)), f = Math.min(1, Math.abs(a));
+    li.style.transform = `translate3d(${x.toFixed(2)}px,0,0) rotateY(${(-a * 26).toFixed(2)}deg) scale(${(1 - f * .14).toFixed(4)})`;
+    li.style.opacity = Math.max(0, Math.min(1, 1 - Math.max(0, Math.abs(a) - .6) * 1.6)).toFixed(3);
+    li.style.zIndex = String(100 - Math.round(f * 60));
+  });
+}
+// porta la casella i al centro per la strada più breve
+function carCenter(i, tau = .3) {
+  if (i < 0) return;
+  let d = (car.L / 2 - i * car.S) - car.off; d = ((d % car.L) + car.L * 1.5) % car.L - car.L / 2;
+  if (reduceMotion.matches) { car.off += d; car.goal = null; car.v = 0; carRender(); return; }   // movimento ridotto: ci salta, senza girare
+  car.goal = car.off + d; car.tau = tau; car.v = 0; carKick();
+}
+function carTick(t) {
+  car.raf = 0;
+  const dt = Math.min(.05, Math.max(0, (t - (car.last || t)) / 1000)); car.last = t;
+  if (!car.drag) {
+    if (car.goal != null) {
+      car.off += (car.goal - car.off) * (1 - Math.exp(-dt / car.tau));
+      if (Math.abs(car.goal - car.off) < .3) { car.off = car.goal; car.goal = null; car.v = 0; }
+    } else {
+      const target = car.hold || car.focus || car.paused || reduceMotion.matches ? 0 : car.auto;
+      car.v += (target - car.v) * (1 - Math.exp(-dt / .6));          // lo slancio si spegne piano nel moto lento
+      car.off += car.v * dt;
+    }
+  }
+  carRender();
+  const idle = !car.drag && car.goal == null && Math.abs(car.v) < .05 && (car.hold || car.focus || car.paused || reduceMotion.matches);
+  if (car.visible && !intro.classList.contains('is-room') && !document.hidden && !idle) car.raf = requestAnimationFrame(carTick);
+  else car.last = 0;
+}
+function carKick() { if (!car.raf) car.raf = requestAnimationFrame(carTick); }
+ilCar.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || intro.classList.contains('is-room')) return;
+  car.moved = false; car.goal = null;
+  car.drag = { x: e.clientX, y: e.clientY, off: car.off, id: e.pointerId, live: false, s: [[e.timeStamp, car.off]] };
+});
+ilCar.addEventListener('pointermove', (e) => {
+  const d = car.drag; if (!d || e.pointerId !== d.id) return;
+  if (e.pointerType === 'mouse' && !(e.buttons & 1)) { carRelease(e); return; }   // tasto rilasciato fuori dal carosello
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (!d.live) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    if (Math.abs(dy) > Math.abs(dx)) { car.drag = null; return; }          // gesto verticale: è lo scroll della pagina
+    d.live = true; car.moved = true; ilCar.classList.add('is-drag');
+    try { ilCar.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  car.off = d.off + dx; d.s.push([e.timeStamp, car.off]); if (d.s.length > 8) d.s.shift();
+  carKick();
+});
+function carRelease(e) {
+  const d = car.drag; if (!d || (e && e.pointerId !== d.id)) return;
+  car.drag = null; ilCar.classList.remove('is-drag');
+  if (d.live) {
+    // slancio: conta solo l'ultimo tratto del gesto; se il dito si era fermato prima di alzarsi, niente slancio
+    const now = e ? e.timeStamp : performance.now(), s = d.s.filter(([t]) => now - t <= 100);
+    const [t0, o0] = s[0] || [0, 0], [t1, o1] = s[s.length - 1] || [0, 0];
+    car.goal = null;
+    car.v = !reduceMotion.matches && s.length > 1 && now - t1 <= 50 && t1 - t0 > 10 ? Math.max(-2600, Math.min(2600, (o1 - o0) / ((t1 - t0) / 1000))) : 0;
+    setTimeout(() => { car.moved = false; });                     // dopo il click che il trascinamento si porta dietro
+  }
+  carKick();
+}
+ilCar.addEventListener('pointerup', carRelease); ilCar.addEventListener('pointercancel', carRelease);
+ilCar.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { car.hold = true; carKick(); } });
+ilCar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { car.hold = false; carKick(); } });
+// si ferma e centra la casella solo col focus da tastiera (non per il focus del mouse o di uno script)
+ilCar.addEventListener('focusin', (e) => { const li = e.target.closest('.rcar__item'); car.focus = e.target.matches(':focus-visible'); if (li && car.focus) carCenter(carItems.indexOf(li)); carKick(); });
+ilCar.addEventListener('focusout', (e) => { if (!ilCar.contains(e.relatedTarget)) { car.focus = false; carKick(); } });
+ilCar.addEventListener('click', (e) => {
+  const b = e.target.closest('.rcard'); if (!b) return;
+  if (car.moved && e.detail !== 0) { car.moved = false; e.preventDefault(); return; }   // era un trascinamento, non un tocco
+  car.moved = false;
+  showRoom(byId(b.dataset.room), 'zoom', b);
+  $('#ilRoomName').focus({ preventScroll: true });
+});
+// frecce e pausa
+const carNearest = () => carItems.reduce((b, _, i) => (Math.abs(carX(i)) < Math.abs(carX(b)) ? i : b), 0);
+const carStep = (dir) => { const n = carItems.length; if (n) carCenter((carNearest() + dir + n) % n, .35); };
+$('#ilCarPrev').addEventListener('click', () => carStep(-1));
+$('#ilCarNext').addEventListener('click', () => carStep(1));
+$('#ilCarPause').addEventListener('click', (e) => { car.paused = !car.paused; e.currentTarget.setAttribute('aria-pressed', String(car.paused)); carKick(); });
+if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { car.visible = en.isIntersecting; carKick(); }).observe(intro);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) carKick(); });
+if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', carKick);
+
+/* ── la camera in 3D: il modello (solo quello spazio) si gira a 360° e si avvicina; mentre arriva si vede la sua immagine ── */
+let ilCur = null, ilPeT = 0;
+const R3 = { el: $('#r3d'), canvas: $('#r3dCanvas'), poster: $('#r3dPoster'), models: new Map(), cur: null, on: false, vis: true, lost: false, raf: 0, last: 0, tween: null, req: 0, touched: false, hinted: false, failed: false, engaged: false };
+if (/[?&]debug3d\b/.test(location.search)) window.__R3 = R3;          // solo per le prove (?debug3d)
+const R3_AZ = Infinity;                                           // quanto si può girare attorno alla camera (Infinity = giro completo)
+const R3_AUTO_MS = 20000;                                         // la piccola oscillazione iniziale si ferma da sola (batteria)
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// script classici, caricati solo quando servono: funzionano anche aprendo il sito come file dal Mac (i moduli e fetch da file:// sono bloccati)
+const r3Script = (src) => new Promise((ok, ko) => {
+  const sc = document.createElement('script'), fail = () => { clearTimeout(t); sc.remove(); ko(new Error(src)); }, t = setTimeout(fail, 30000);
+  sc.src = src; sc.async = true; sc.onload = () => { clearTimeout(t); ok(); }; sc.onerror = fail; document.head.appendChild(sc);
+});
+// three.js (solo le parti che servono al visore, in assets/vendor/three/milu-3d.js)
+const r3Lib = () => R3.lib || (R3.lib = (window.MILU3D ? Promise.resolve() : r3Script('assets/vendor/three/milu-3d.js'))
+  .then(() => { if (!window.MILU3D) throw new Error('three.js'); return window.MILU3D; }).catch((e) => { R3.lib = null; throw e; }));
+// una sola inizializzazione alla volta; solo la mancanza di WebGL è definitiva, un errore di rete si riprova alla prossima apertura
+function r3Init() {
+  if (R3.r) return Promise.resolve(true);
+  if (R3.failed) return Promise.resolve(false);
+  return R3.initP || (R3.initP = (async () => {
+    let lib; try { lib = await r3Lib(); } catch (_) { return false; }
+    try {
+      const { T, OrbitControls } = lib, dpr = devicePixelRatio || 1;
+      const r = new T.WebGLRenderer({ canvas: R3.canvas, antialias: dpr < 2, alpha: true, powerPreference: 'high-performance' });
+      r.setPixelRatio(Math.min(dpr, 2)); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NoToneMapping;
+      const cam = new T.PerspectiveCamera(30, 1, .005, 50), ctl = new OrbitControls(cam, R3.canvas);
+      Object.assign(ctl, { enabled: false, enableDamping: true, dampingFactor: .09, rotateSpeed: .7, zoomSpeed: .85, panSpeed: .7, screenSpacePanning: true, minPolarAngle: .15, maxPolarAngle: 1.36, autoRotate: false });
+      ctl.addEventListener('start', r3Touched); ctl.addEventListener('change', r3Kick);
+      // il telefono può togliere il contesto WebGL: torna l'immagine, e il modello quando il contesto ritorna
+      R3.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); R3.lost = true; R3.el.classList.remove('is-live'); r3Sync(); });
+      R3.canvas.addEventListener('webglcontextrestored', () => { R3.lost = false; if (ilCur && R3.cur && R3.cur.id === ilCur.id) { r3Frame(R3.cur, true); R3.r.render(R3.scene, R3.cam); R3.el.classList.add('is-live'); } r3Sync(); });
+      Object.assign(R3, { T, r, cam, ctl, scene: new T.Scene() });
+      return true;
+    } catch (_) { R3.failed = true; return false; }               // niente WebGL: resta l'immagine
+  })().finally(() => { R3.initP = null; }));
+}
+// il rendering realistico proiettato sulla geometria esatta della camera: dalla vista iniziale è identico al rendering;
+// girando, pavimenti, mobili e pareti visti nel rendering restano quelli veri, le facce nascoste prendono una tinta morbida
+const R3_VS = `attribute vec3 aCol; uniform mat4 uVP; varying vec4 vP; varying vec3 vW; varying vec3 vC;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vP = uVP * w; vC = aCol; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const R3_FS = `uniform sampler2D uImg; uniform sampler2D uDepth; uniform vec3 uPP; uniform vec4 uUV; uniform float uN; uniform float uF;
+varying vec4 vP; varying vec3 vW; varying vec3 vC;
+float lin(float d) { float z = d * 2.0 - 1.0; return 2.0 * uN * uF / (uF + uN - z * (uF - uN)); }
+void main() {
+  vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+  float sh = 0.7 + 0.3 * abs(dot(n, normalize(vec3(0.35, 0.9, 0.25))));
+  vec3 nd = vP.xyz / vP.w; vec2 q = nd.xy * 0.5 + 0.5; vec2 uv = q * uUV.xy + uUV.zw;
+  float w = 0.0;
+  bool inFrame = vP.w > 0.0 && q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0;   // dentro l'inquadratura del rendering
+  if (inFrame) {
+    float facing = dot(n, normalize(uPP - vW));
+    float dz = lin(nd.z * 0.5 + 0.5) - lin(texture2D(uDepth, q).r);
+    w = smoothstep(0.02, 0.2, facing) * (1.0 - smoothstep(0.03, 0.08, dz));
+  }
+  vec3 fb = inFrame ? mix(vC, texture2D(uImg, uv, 6.0).rgb, 0.45) * sh : vC * sh;   // fuori dal rendering: il colore pieno del modello
+  gl_FragColor = vec4(mix(fb, texture2D(uImg, uv).rgb, w), 1.0);
+}`;
+// il pacchetto della camera (r.model): geometria, telecamera del rendering, allineamento e rendering incorporato
+function r3Load(r) {
+  const had = R3.models.get(r.id);
+  if (had) { R3.models.delete(r.id); R3.models.set(r.id, had); return had; }   // l'ultimo usato va in fondo
+  const p = (window.MILU_ROOM && window.MILU_ROOM[r.id] ? Promise.resolve() : r3Script(r.model)).then(() => {
+    const d = window.MILU_ROOM && window.MILU_ROOM[r.id]; if (!d) throw new Error(r.id);
+    delete window.MILU_ROOM[r.id];
+    const img = new Image(); img.src = d.img; d.img = null;
+    return (img.decode ? img.decode() : new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; })).then(() => ({ id: r.id, d, img }));
+  });
+  R3.models.set(r.id, p);
+  p.then(() => { p.done = true; r3Trim(); }, () => { if (R3.models.get(r.id) === p) R3.models.delete(r.id); });
+  return p;
+}
+// costruisce la scena della camera (serve il renderer): geometria colorata, rendering come texture, profondità vista dal rendering
+function r3Build(m) {
+  if (m.g) return m;
+  const { T, r } = R3, d = m.d;
+  const bin = atob(d.pos), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const pos = new Float32Array(u8.buffer), col = new Float32Array(pos.length);
+  let o = 0;
+  for (const [hex, n] of d.groups) { const h = parseInt(hex.slice(1), 16), cr = (h >> 16 & 255) / 255, cg = (h >> 8 & 255) / 255, cb = (h & 255) / 255; for (let i = 0; i < n * 3; i++, o += 3) { col[o] = cr; col[o + 1] = cg; col[o + 2] = cb; } }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('aCol', new T.BufferAttribute(col, 3));
+  geo.computeBoundingBox(); geo.computeBoundingSphere();
+  const c = d.cam, pc = new T.PerspectiveCamera(c.fov, c.aspect, c.near, c.far), target = new T.Vector3().fromArray(c.target);
+  pc.position.fromArray(c.pos); pc.lookAt(target); pc.updateMatrixWorld(); pc.updateProjectionMatrix();
+  const vp = pc.projectionMatrix.clone().multiply(pc.matrixWorldInverse);
+  const tex = new T.Texture(m.img); tex.colorSpace = T.NoColorSpace; tex.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); tex.needsUpdate = true;
+  const dw = 1024, dh = Math.round(1024 / c.aspect), rt = new T.WebGLRenderTarget(dw, dh, { depthTexture: new T.DepthTexture(dw, dh) });
+  const dm = new T.MeshBasicMaterial({ side: T.DoubleSide, colorWrite: false }), ds = new T.Scene(); ds.add(new T.Mesh(geo, dm));
+  r.setRenderTarget(rt); r.clear(); r.render(ds, pc); r.setRenderTarget(null); dm.dispose();
+  const k = d.uv;
+  const mat = new T.ShaderMaterial({ vertexShader: R3_VS, fragmentShader: R3_FS, side: T.DoubleSide, uniforms: {
+    uImg: { value: tex }, uDepth: { value: rt.depthTexture }, uVP: { value: vp }, uPP: { value: pc.position.clone() },
+    uUV: { value: new T.Vector4(k[0], k[1], k[2], 1 - k[1] - k[3]) }, uN: { value: c.near }, uF: { value: c.far } } });
+  const g = new T.Group(); g.add(new T.Mesh(geo, mat));
+  Object.assign(m, { g, box: geo.boundingBox.clone(), tex, rt, cam: { pos: pc.position.clone(), target, fov: c.fov, aspect: c.aspect }, d: null, img: null });
+  return m;
+}
+// in memoria restano al massimo due modelli pronti: mai quello in vista né quello che si sta aprendo, mai uno ancora in arrivo
+function r3Trim() {
+  let n = [...R3.models.values()].filter((p) => p.done).length;
+  for (const [id, p] of R3.models) {
+    if (n <= 2) break;
+    if (!p.done || (R3.cur && R3.cur.id === id) || (ilCur && ilCur.id === id)) continue;
+    R3.models.delete(id); n--;
+    p.then((m) => { if (m === R3.cur || !m.g) return; m.g.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); m.tex.dispose(); m.rt.dispose(); m.g = null; }).catch(() => {});
+  }
+}
+// spazio libero per il modello: fra l'etichetta in alto e i comandi sopra il pannello (mai sotto il pannello)
+function r3Place() {
+  const H = introStage.clientHeight, tag = $('.tag3d', introStage), ctrl = $('#r3dCtrl');
+  const top = tag.offsetTop + tag.offsetHeight + 8;
+  const bottom = Math.max(top + 40, Math.min(ilRoom.offsetTop - 10, Math.max(top + 140, ilRoom.offsetTop + Math.min(0, ctrl.offsetTop) - 10)));
+  R3.el.style.setProperty('--r3d-top', `${top}px`); R3.el.style.setProperty('--r3d-h', `${bottom - top}px`);
+  R3.el.classList.toggle('is-tight', bottom - top < 230);           // poco spazio: niente scritta d'aiuto sopra il modello
+  return { W: introStage.clientWidth, H, top, bottom };
+}
+// dove sta la camera sullo schermo: il suo riquadro del rendering riempie la larghezza e può scendere un poco dietro il pannello di vetro
+// (lo usano sia l'immagine d'attesa sia la vista 3D iniziale, che così coincidono)
+function r3Rect(v) {
+  const f = r3Place(), [u0, v0, u1, v1] = v.crop, ca = (u1 - u0) * v.aspect / (v1 - v0), fh = f.bottom - f.top;
+  let w = f.W * .98, h = w / ca;
+  const maxH = Math.max(fh, ilRoom.offsetTop + 24 - f.top);
+  if (h > maxH) { h = maxH; w = h * ca; }
+  const x = (f.W - w) / 2, y = h <= fh ? f.top + (fh - h) / 2 : f.top;
+  const st = R3.el.style; st.setProperty('--pl', `${x}px`); st.setProperty('--pt', `${y}px`); st.setProperty('--pw', `${w}px`); st.setProperty('--ph', `${h}px`);
+  return { ...f, x, y, w, h };
+}
+// inquadra la camera: all'inizio esattamente come il rendering (stessa telecamera, stessa immagine dell'attesa); keep: dopo un ridimensionamento
+function r3Frame(m, keep) {
+  const { T, r, cam, ctl } = R3, v = m.view, q = r3Rect(v), { W, H } = q, [u0, v0, u1, v1] = v.crop;
+  r.setSize(W, H, false); cam.aspect = W / Math.max(1, H);
+  const Hf = q.h / (v1 - v0);                                     // altezza sullo schermo del rendering intero
+  cam.fov = 2 * T.MathUtils.radToDeg(Math.atan(Math.tan(T.MathUtils.degToRad(m.cam.fov / 2)) * H / Hf));
+  const sx = q.x + q.w / 2 - ((u0 + u1) / 2 - .5) * m.cam.aspect * Hf, sy = q.y + q.h / 2 - ((v0 + v1) / 2 - .5) * Hf;
+  cam.setViewOffset(W, H, W / 2 - sx, H / 2 - sy, W, H);
+  cam.updateProjectionMatrix();
+  if (!keep) {
+    if (ctl._sphericalDelta) { ctl._sphericalDelta.set(0, 0, 0); ctl._panOffset.set(0, 0, 0); ctl._scale = 1; }   // niente slancio dalla camera di prima
+    ctl.target.copy(m.cam.target); cam.position.copy(m.cam.pos);
+    const sp = new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));
+    R3.home = { target: ctl.target.clone(), pos: cam.position.clone(), sp };
+    ctl.minDistance = sp.radius * .32; ctl.maxDistance = sp.radius * 1.25;
+    ctl.minPolarAngle = .08; ctl.maxPolarAngle = Math.min(1.3, sp.phi + .3);
+    ctl.minAzimuthAngle = R3_AZ < Math.PI ? sp.theta - R3_AZ : -Infinity; ctl.maxAzimuthAngle = R3_AZ < Math.PI ? sp.theta + R3_AZ : Infinity;
+  }
+  ctl.update();
+}
+// il centro della vista non esce dalla camera (spostandolo con due dita)
+function r3Clamp() {
+  const t = R3.ctl.target, b = R3.cur.box;
+  const x = clamp(t.x, b.min.x, b.max.x), y = clamp(t.y, b.min.y, b.max.y), z = clamp(t.z, b.min.z, b.max.z);
+  if (x !== t.x || y !== t.y || z !== t.z) { const dx = x - t.x, dy = y - t.y, dz = z - t.z; t.set(x, y, z); R3.cam.position.x += dx; R3.cam.position.y += dy; R3.cam.position.z += dz; }
+}
+// si disegna solo se la scena è sullo schermo, la pagina è visibile, nessun foglio la copre e il modello è quello della camera aperta
+function r3Sync() {
+  R3.on = R3.vis && !document.hidden && !R3.lost && !page.inert && !!ilCur && !!R3.cur && R3.cur.id === ilCur.id && !R3.el.classList.contains('is-static');
+  r3Kick();
+}
+function r3Kick() { if (!R3.raf && R3.on) R3.raf = requestAnimationFrame(r3Tick); }
+function r3Tick(t) {
+  R3.raf = 0; if (!R3.on || !R3.cur) { R3.last = 0; return; }
+  const dt = R3.last ? Math.min(.05, (t - R3.last) / 1000) : 1 / 60; R3.last = t;
+  if (R3.tween) r3Step(t);
+  else if (R3.sway) { const h = R3.home.sp, a = Math.sin((t - R3.sway) / 1000 * Math.PI * 2 / 9) * .32 * clamp((t - R3.sway) / 1500, 0, 1);
+    R3.cam.position.setFromSpherical(new R3.T.Spherical(h.radius, h.phi, h.theta + a)).add(R3.ctl.target); }
+  const moved = R3.ctl.update(dt); r3Clamp();
+  R3.r.render(R3.scene, R3.cam);
+  if (moved || R3.sway || R3.tween) r3Kick(); else R3.last = 0;
+}
+function r3Touched() {
+  R3.touched = true; R3.sway = 0; R3.tween = null; clearTimeout(R3.autoT);
+  clearTimeout(R3.hintT); R3.el.classList.remove('is-hint');
+}
+// comandi: girare, inclinare, avvicinare, tornare all'inizio (con una piccola animazione)
+function r3Go(act) {
+  if (!R3.cur || !R3.r || !R3.el.classList.contains('is-live')) return;
+  const { T, cam, ctl } = R3; r3Touched();
+  const sp = new T.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)), to = sp.clone(), tgt = ctl.target.clone();
+  if (act === 'left') to.theta = clamp(sp.theta - Math.PI / 6, ctl.minAzimuthAngle, ctl.maxAzimuthAngle);
+  else if (act === 'right') to.theta = clamp(sp.theta + Math.PI / 6, ctl.minAzimuthAngle, ctl.maxAzimuthAngle);
+  else if (act === 'up') to.phi = clamp(sp.phi - .2, ctl.minPolarAngle, ctl.maxPolarAngle);
+  else if (act === 'down') to.phi = clamp(sp.phi + .2, ctl.minPolarAngle, ctl.maxPolarAngle);
+  else if (act === 'in') to.radius = clamp(sp.radius / 1.4, ctl.minDistance, ctl.maxDistance);
+  else if (act === 'out') to.radius = clamp(sp.radius * 1.4, ctl.minDistance, ctl.maxDistance);
+  else if (act === 'reset' && R3.home) { to.setFromVector3(R3.home.pos.clone().sub(R3.home.target)); tgt.copy(R3.home.target); while (to.theta - sp.theta > Math.PI) to.theta -= Math.PI * 2; while (sp.theta - to.theta > Math.PI) to.theta += Math.PI * 2; }
+  if (reduceMotion.matches) { cam.position.setFromSpherical(to).add(tgt); ctl.target.copy(tgt); ctl.update(); r3Kick(); return; }
+  R3.tween = { t0: performance.now(), dur: 520, sp, to, from: ctl.target.clone(), tgt };
+  r3Kick();
+}
+function r3Step(t) {
+  const w = R3.tween, k = clamp((t - w.t0) / w.dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
+  const s = new R3.T.Spherical(w.sp.radius + (w.to.radius - w.sp.radius) * e, w.sp.phi + (w.to.phi - w.sp.phi) * e, w.sp.theta + (w.to.theta - w.sp.theta) * e);
+  R3.ctl.target.lerpVectors(w.from, w.tgt, e); R3.cam.position.setFromSpherical(s).add(R3.ctl.target);
+  if (k >= 1) R3.tween = null;
+}
+$('#r3dCtrl').addEventListener('click', (e) => { const b = e.target.closest('[data-r3]'); if (b) r3Go(b.dataset.r3); });
+// rotellina: avvicina solo dopo un clic sul modello (o col pizzico del trackpad); altrimenti la pagina scorre come sempre
+R3.canvas.addEventListener('pointerdown', () => { R3.engaged = true; });
+R3.canvas.addEventListener('wheel', (e) => { if (!R3.engaged && !e.ctrlKey && !e.metaKey) e.stopImmediatePropagation(); }, { capture: true });
+R3.canvas.addEventListener('keydown', (e) => {
+  const act = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'in', '=': 'in', '-': 'out', '0': 'reset', Home: 'reset' }[e.key];
+  if (act) { e.preventDefault(); r3Go(act); }
+});
+// la camera scelta: prima la sua immagine, poi il modello che gira piano finché l'ospite non lo tocca
+async function r3Show(r) {
+  const el = R3.el, tok = ++R3.req;                               // vale solo l'ultima richiesta
+  el.classList.remove('is-live'); if (R3.ctl) R3.ctl.enabled = false; r3Sync();
+  if (R3.poster.getAttribute('src') !== r.poster) {
+    el.classList.add('is-wait'); R3.poster.src = r.poster;
+    (R3.poster.decode ? R3.poster.decode() : Promise.resolve()).catch(() => {}).then(() => { if (tok === R3.req) el.classList.remove('is-wait'); });
+  }
+  R3.poster.alt = '';
+  r3Rect(r);
+  const ok = await r3Init();
+  if (tok !== R3.req || ilCur !== r) return;
+  if (!ok) { el.classList.add('is-static'); R3.poster.alt = `Modello 3D ${r.label}`; return; }   // senza WebGL (o senza rete) resta l'immagine, descritta
+  el.classList.add('is-loading');
+  let m; try { m = await r3Load(r); } catch (_) { if (tok === R3.req && ilCur === r) { el.classList.remove('is-loading'); el.classList.add('is-static'); R3.poster.alt = `Modello 3D ${r.label}`; } return; }
+  if (tok !== R3.req || ilCur !== r) return;
+  el.classList.remove('is-loading', 'is-static');
+  r3Build(m);
+  m.view = r;
+  if (R3.cur !== m) { if (R3.cur && R3.cur.g) R3.scene.remove(R3.cur.g); R3.scene.add(m.g); R3.cur = m; }
+  r3Trim();
+  R3.tween = null; r3Frame(m, false);
+  clearTimeout(R3.autoT); R3.sway = 0;
+  if (!reduceMotion.matches && !R3.touched) { R3.sway = performance.now() + 900; R3.autoT = setTimeout(() => { R3.sway = 0; }, R3_AUTO_MS); }
+  R3.r.render(R3.scene, R3.cam); r3Sync();
+  requestAnimationFrame(() => { if (tok === R3.req && ilCur === r) { el.classList.add('is-live'); R3.ctl.enabled = true; } });
+  if (!R3.touched && !R3.hinted && !el.classList.contains('is-tight')) {
+    R3.hinted = true; $('#r3dHint').textContent = matchMedia('(pointer: fine)').matches ? 'Trascina per girare · clic e rotellina per avvicinarti' : 'Trascina per girare · pizzica per avvicinarti';
+    el.classList.add('is-hint'); R3.hintT = setTimeout(() => el.classList.remove('is-hint'), 4200);
+  }
+}
+function fillRoom(r) {
+  const x = roomOf(r);
+  $('#ilRoomTag').textContent = x.tag;
+  $('#ilRoomName').textContent = shortName(r);
+  $('#ilRoomPrice').innerHTML = x.price ? `<b>da ${x.price} €</b><small>a notte<br>colazione inclusa</small>` : '';
+  $('#ilRoomSpecs').textContent = x.specs.join(' · ');
+  $$('#ilRoomNav button').forEach((bt) => bt.setAttribute('aria-current', String(bt.dataset.room === r.id)));
+  $('#ilLive').textContent = `${x.name}${x.price ? `, da ${x.price} euro a notte` : ''}`;
+  R3.canvas.setAttribute('aria-label', `Modello 3D ${r.label}: trascina per girarlo, pizzica o usa la rotellina per avvicinarti. Con la tastiera: frecce per girarlo e inclinarlo, più e meno per avvicinarti, zero per la vista iniziale.`);
+}
+// mode 'zoom': la casella toccata si apre a tutto schermo nella camera · 'swap': da una camera all'altra
+function showRoom(r, mode, fromEl) {
+  if (!r || r === ilCur) return;
+  const still = reduceMotion.matches, from = ilCur;
+  const cr = fromEl && fromEl.getBoundingClientRect(), sr = introStage.getBoundingClientRect();   // prima che le caselle si ritirino
+  ilCur = r;
+  intro.classList.add('is-room'); ilBottom.inert = true; ilRoom.inert = false;
+  // un secondo tocco veloce sulla casella non deve finire sui pulsanti del pannello, che sta ancora comparendo
+  clearTimeout(ilPeT); ilBottom.style.pointerEvents = '';
+  if (!from) { ilRoom.style.pointerEvents = 'none'; ilPeT = setTimeout(() => { ilRoom.style.pointerEvents = ''; }, 650); }
+  fillRoom(r);
+  if (mode === 'zoom' && !still && cr && cr.width) {
+    // la camera parte ritagliata sulla casella (stessa posizione e angoli) e si apre fino a riempire lo schermo
+    const T = cr.top - sr.top, L = cr.left - sr.left, R = sr.right - cr.right, B = sr.bottom - cr.bottom;
+    run(R3.el, 'clipPath', [{ clipPath: `inset(${T.toFixed(1)}px ${R.toFixed(1)}px ${B.toFixed(1)}px ${L.toFixed(1)}px round 21.6px)` }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 820, easing: 'cubic-bezier(.32,.72,0,1)' })
+      .finished.then(() => stop(R3.el, 'clipPath', 'none')).catch(() => {});
+  } else stop(R3.el, 'clipPath', 'none');
+  r3Show(r);
+}
+function showHouse() {
+  if (!ilCur) return;
+  const back = ilCur;
+  ilCur = null; R3.req++; R3.tween = null; R3.sway = 0; clearTimeout(R3.autoT); if (R3.ctl) R3.ctl.enabled = false;
+  intro.classList.remove('is-room'); ilBottom.inert = false; ilRoom.inert = true;
+  R3.el.classList.remove('is-loading', 'is-hint', 'is-live');      // il modello sparisce con la scena: riaprendo non si rivede la camera di prima
+  R3.engaged = false; r3Sync();
+  // anche al ritorno: un doppio tocco su "Tutte le camere" non deve riaprire subito una casella ancora invisibile
+  clearTimeout(ilPeT); ilRoom.style.pointerEvents = '';
+  ilBottom.style.pointerEvents = 'none'; ilPeT = setTimeout(() => { ilBottom.style.pointerEvents = ''; }, 320);
+  $('#ilLive').textContent = 'Le quattro camere';
+  carCenter(IL_ROOMS.indexOf(back), .45);                       // la casella della camera appena vista torna al centro
+}
+$('#ilRoomNav').addEventListener('click', (e) => { const t = e.target.closest('button'); if (t && ilCur && t.dataset.room !== ilCur.id) showRoom(byId(t.dataset.room), 'swap'); });
+$('#ilBack').addEventListener('click', () => {   // il focus torna sulla casella (col tocco non ferma l'anello: vedi focusin)
+  const id = ilCur && ilCur.id; showHouse();
+  const c = id && $(`.rcard[data-room="${id}"]`, ilCar); if (c) c.focus({ preventScroll: true });
+});
+$('#ilRoomPhotos').addEventListener('click', (e) => { if (ilCur) openRoom(ilCur.room, e.currentTarget); });
+$('#ilRoomBook').addEventListener('click', (e) => {
+  if (!ilCur) return; const x = roomOf(ilCur);
+  booking.room = x.id;
+  if (x.guests < booking.adults + booking.kids) { booking.adults = Math.min(booking.adults, x.guests); booking.kids = Math.min(booking.kids, x.guests - booking.adults); }
+  renderBooking(); bookSheet.open(e.currentTarget);
+});
+introStage.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ilCur) { e.preventDefault(); $('#ilBack').click(); } });
+// il focus non deve far scorrere la scena (dove overflow:clip non c'è)
+introStage.addEventListener('scroll', () => { if (introStage.scrollTop || introStage.scrollLeft) { introStage.scrollTop = 0; introStage.scrollLeft = 0; } });
+// toccando una casella il modello comincia ad arrivare subito (non con il risparmio dati)
+const saveData = () => !!(navigator.connection && navigator.connection.saveData);
+let r3PreT = 0;
+ilCar.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.rcard'); clearTimeout(r3PreT);
+  if (b && !saveData()) r3PreT = setTimeout(() => { if (car.drag && !car.drag.live) { const r = byId(b.dataset.room); r3Load(r).catch(() => {}); new Image().src = r.poster; } }, 140);
+});
+['pointerup', 'pointercancel'].forEach((ev) => ilCar.addEventListener(ev, () => clearTimeout(r3PreT)));
+// il modello si ferma quando la scena esce dallo schermo o la pagina è nascosta
+if ('IntersectionObserver' in window) new IntersectionObserver((es) => { R3.vis = es[es.length - 1].isIntersecting; r3Sync(); }).observe(intro);
+document.addEventListener('visibilitychange', r3Sync);
+new MutationObserver(r3Sync).observe(page, { attributes: true, attributeFilter: ['inert'] });   // un foglio aperto sopra: il modello si ferma
+
+function relayout() {
+  carMeasure(); carRender();
+  if (!ilCur) return;
+  r3Rect(ilCur);
+  if (R3.cur && R3.r && R3.cur.id === ilCur.id) { r3Frame(R3.cur, true); r3Kick(); }   // anche se ora è in pausa: al ritorno non è deformato
+}
+// il nome di Milù nella barra in alto compare quando il pannello d'apertura esce dallo schermo
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let tbRaf = 0;
+const tbMark = () => { tbRaf = 0; topbar.style.setProperty('--tb-mark', smooth(.45, .8, scrollY / Math.max(1, intro.offsetHeight)).toFixed(3)); };
+addEventListener('scroll', () => { if (!tbRaf) tbRaf = requestAnimationFrame(tbMark); }, { passive: true });
+addEventListener('resize', relayout);
+carMeasure(); car.off = car.L / 2 - car.S * 1.35; carRender(); tbMark();   // prima dell'arrivo le caselle aspettano a sinistra
+// all'arrivo le caselle entrano scivolando da sinistra e la Suite si ferma al centro, poi l'anello riprende a girare piano
+function carEnter() { carMeasure(); if (reduceMotion.matches) { car.off = car.L / 2; carRender(); return; } carCenter(0, .9); }
+if (document.fonts) document.fonts.ready.then(() => { carMeasure(); carRender(); });
+// dopo la pagina: three.js, così la prima camera si apre prima (non con il risparmio dati)
+addEventListener('load', () => {
+  if (saveData()) return;
+  const go = () => r3Lib().catch(() => {});                       // solo three.js (circa 150 KB compressi), quando il telefono è libero
+  setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 4000 }) : go()), 2500);
+});
+
+// logo d'apertura: si disegna, vola al suo posto nel pannello, poi il tetto si dissolve. Un tocco, un tasto o lo scroll lo saltano.
+(() => {
+  const root = document.documentElement, splash = $('#splash');
+  if (!root.classList.contains('intro-play') || !splash) { splash && splash.remove(); intro.classList.add('is-ready'); carEnter(); return; }
+  try { sessionStorage.setItem('miluIntro', '1'); } catch (_) {}
+  // l'apertura parte sempre dall'inizio della pagina, anche se il browser ricorda una posizione di scroll
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  const T = [], EV = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  const finish = () => {
+    T.forEach(clearTimeout); T.length = 0;
+    EV.forEach(ev => removeEventListener(ev, finish, true));
+    root.classList.remove('intro-play', 'intro-fly', 'intro-open');
+    splash.remove();
+    if (!intro.classList.contains('is-ready')) { intro.classList.add('is-ready'); carEnter(); }   // saltata con un tocco: le caselle arrivano subito
+  };
+  EV.forEach(ev => addEventListener(ev, finish, { capture: true, passive: true }));
+  T.push(setTimeout(() => {
+    root.classList.add('intro-fly');
+    const mark = $('.wordmark', splash), from = mark.getBoundingClientRect(), to = $('.wordmark', ilPanel).getBoundingClientRect();
+    if (!from.height || !to.height) return;
+    const dx = (to.left + to.width / 2) - (from.left + from.width / 2), dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+    mark.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${to.height / from.height})` }], { duration: 760, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+  }, 1300));
+  T.push(setTimeout(() => { root.classList.add('intro-open'); intro.classList.add('is-ready'); carEnter(); }, 2150));   // il tetto si dissolve e arrivano le caselle
+  T.push(setTimeout(finish, 3150));
+})();
+
+/* ───────────── Foglio prenotazione ───────────── */
+const booking = { start: null, end: null, adults: 2, kids: 0, room: null, view: null };
+const today = new Date(); today.setHours(0, 0, 0, 0);
+booking.view = new Date(today.getFullYear(), today.getMonth(), 1);
+const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short' });
+const fmtMonth = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' });
+const fmtLong = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const sameDay = (a, b) => !!a && !!b && a.getTime() === b.getTime();
+const nights = () => (booking.start && booking.end) ? Math.round((booking.end - booking.start) / 864e5) : 0;
+
+function renderCal() {
+  const v = booking.view; $('#calMonth').textContent = fmtMonth.format(v);
+  const first = (new Date(v.getFullYear(), v.getMonth(), 1).getDay() + 6) % 7;
+  const days = new Date(v.getFullYear(), v.getMonth() + 1, 0).getDate();
+  let html = ['L','M','M','G','V','S','D'].map(d => `<span class="dow" aria-hidden="true">${d}</span>`).join('');
+  for (let i = 0; i < first; i++) html += '<span aria-hidden="true"></span>';
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(v.getFullYear(), v.getMonth(), d);
+    const cls = [];
+    if (sameDay(dt, today)) cls.push('today');
+    if (sameDay(dt, booking.start)) { cls.push('start'); if (booking.end) cls.push('has-end'); }
+    if (sameDay(dt, booking.end)) cls.push('end');
+    if (booking.start && booking.end && dt > booking.start && dt < booking.end) cls.push('in-range');
+    const role = (cls.includes('start') ? ', arrivo' : '') + (cls.includes('end') ? ', partenza' : '') + (cls.includes('in-range') ? ', nel soggiorno' : '');
+    html += `<button class="${cls.join(' ')}" data-d="${dt.getTime()}" ${dt < today ? 'disabled' : ''} ${cls.includes('today') ? 'aria-current="date"' : ''} aria-label="${fmtLong.format(dt)}${role}">${d}</button>`;
+  }
+  $('#cal').innerHTML = html;
+  $('#calPrev').disabled = v <= new Date(today.getFullYear(), today.getMonth(), 1);
+}
+$('#cal').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
+  const d = new Date(+b.dataset.d);
+  if (!booking.start || booking.end || d <= booking.start) { booking.start = d; booking.end = null; }
+  else { booking.end = d; navigator.vibrate && navigator.vibrate(8); }   // aptica solo al completamento
+  const hadFocus = document.activeElement === b;
+  renderBooking();
+  if (hadFocus) { const nb = $(`#cal [data-d="${b.dataset.d}"]`); nb && nb.focus({ preventScroll: true }); }
+});
+$('#calPrev').addEventListener('click', () => { booking.view = new Date(booking.view.getFullYear(), booking.view.getMonth() - 1, 1); renderCal(); });
+$('#calNext').addEventListener('click', () => { booking.view = new Date(booking.view.getFullYear(), booking.view.getMonth() + 1, 1); renderCal(); });
+$$('[data-step]').forEach(b => b.addEventListener('click', () => {
+  const [k, s] = b.dataset.step.split(':'); const lim = { adults: [1, 4], kids: [0, 3] }[k];
+  booking[k] = Math.max(lim[0], Math.min(lim[1], booking[k] + +s));
+  const sel = ROOMS.find(r => r.id === booking.room); if (sel && sel.guests < booking.adults + booking.kids) booking.room = null;
+  renderBooking();
+}));
+function renderBooking() {
+  renderCal();
+  const n = nights();
+  $('#dateLabel').textContent = booking.start ? (booking.end ? `${fmt.format(booking.start)} → ${fmt.format(booking.end)} · ${n} ${n === 1 ? 'notte' : 'notti'}` : `${fmt.format(booking.start)} → scegli la partenza`) : "Scegli l'arrivo";
+  $('#adults').textContent = booking.adults; $('#kids').textContent = booking.kids;
+  const g = booking.adults + booking.kids;
+  $('[data-step="adults:-1"]').disabled = booking.adults <= 1; $('[data-step="adults:1"]').disabled = booking.adults >= 4 || g >= 4;
+  $('[data-step="kids:-1"]').disabled = booking.kids <= 0; $('[data-step="kids:1"]').disabled = booking.kids >= 3 || g >= 4;
+  $('#guestLabel').textContent = `${booking.adults} ${booking.adults === 1 ? 'adulto' : 'adulti'}${booking.kids ? ` · ${booking.kids} ${booking.kids === 1 ? 'bambino' : 'bambini'}` : ''}`;
+  $('#roomOpts').innerHTML = ROOMS.filter(r => r.price).map(r => {
+    const fits = r.guests >= g;
+    return `<button class="room-opt pressable" aria-pressed="${booking.room === r.id}" data-pick="${r.id}" ${fits ? '' : 'disabled'}>
+      <img src="${img(r.cover, 240)}" alt=""><span class="t"><b>${r.name}</b><small>${fits ? r.specs.slice(0, 2).join(' · ') : `Massimo ${r.guests} ospiti`}</small></span><span class="p">da ${r.price} € <small style="color:var(--muted-on-ink)">/notte</small></span></button>`;
+  }).join('') || `<p class="room-text">Le camere non si sono caricate: <a href="https://wa.me/${WA}">scrivici su WhatsApp</a> per prenotare.</p>`;
+  const sel = ROOMS.find(r => r.id === booking.room);
+  $('#roomLabel').textContent = sel ? sel.name : 'Scegli';
+  const waMsg = `Ciao Ivan, vorrei informazioni su un soggiorno al B&B Milù${booking.start && booking.end ? ` dal ${fmt.format(booking.start)} al ${fmt.format(booking.end)}` : ''}${sel ? `, ${sel.name}` : ''}, per ${g} ${g === 1 ? 'ospite' : 'ospiti'}.`;
+  $('#waHelp').href = `https://wa.me/${WA}?text=${encodeURIComponent(waMsg)}`;
+  const tax = booking.adults * Math.min(n, 5) * 1.5;   // 1,50 €/persona/notte, max 5 notti, minori di 14 anni esenti
+  const eur = (v) => v.toFixed(2).replace('.', ',').replace(',00', '');
+  if (n && sel) { $('#bookTotal').innerHTML = `<b>${n * sel.price} €</b><small>${n} ${n === 1 ? 'notte' : 'notti'} · ${sel.name} · + ${eur(tax)} € imposta di soggiorno</small>`; $('#bookGo').disabled = false; }
+  else { $('#bookTotal').innerHTML = `<b>—</b><small>${!n ? 'Scegli le date' : 'Scegli la camera'}</small>`; $('#bookGo').disabled = true; }
+  $('#bookStatus').textContent = (booking.start ? $('#dateLabel').textContent : '') + (sel ? `, ${sel.name}` : '') + (n && sel ? `, ${n * sel.price} euro indicativi` : '');
+}
+$('#roomOpts').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (!b || b.disabled) return; const hadFocus = document.activeElement === b; booking.room = b.dataset.pick; renderBooking(); if (hadFocus) { const nb = $(`#roomOpts [data-pick="${b.dataset.pick}"]`); nb && nb.focus({ preventScroll: true }); } });
+/* Esc chiude sempre il foglio in cima */
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stack.length) { e.preventDefault(); stack[stack.length - 1].close(); } });
+$('#bookGo').addEventListener('click', () => toast('Anteprima · qui si apre il pagamento sicuro del booking engine'));
+$$('[data-open-booking]').forEach(b => b.addEventListener('click', (e) => { renderBooking(); bookSheet.open(e.currentTarget); }));
+renderBooking();
+
+/* Link diretto alla prenotazione (dal tour): index.html#prenota oppure #prenota=<id camera> */
+function bookFromHash() {
+  const m = /^#prenota(?:=([\w-]+))?$/.exec(location.hash); if (!m) return;
+  const r = m[1] && ROOMS.find(x => x.id === m[1] && x.price);
+  if (r) {
+    booking.room = r.id;
+    if (r.guests < booking.adults + booking.kids) { booking.adults = Math.min(booking.adults, r.guests); booking.kids = Math.min(booking.kids, r.guests - booking.adults); }
+  }
+  history.replaceState(null, '', location.pathname + location.search);
+  renderBooking();
+  // alla chiusura il fuoco torna su un controllo visibile, non in fondo alla pagina
+  const cur = document.activeElement;
+  bookSheet.open(cur && cur !== document.body ? cur : $('#heroCtas [data-open-booking]'));
+}
+addEventListener('hashchange', bookFromHash); bookFromHash();
+function sheetFromHash() {
+  const k = location.hash.slice(1); if (!INFO_SHEETS[k]) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  INFO_SHEETS[k].open($(`[data-open-sheet="${k}"]`));
+}
+addEventListener('hashchange', sheetFromHash); sheetFromHash();
+
+/* iOS: abilita :active sui tocchi */
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+/* hook per aggiornare i contenuti dalla ricerca */
+window.MILU = { renderPlaces, toast };
+})();
+</script>
+</body>
+</html>

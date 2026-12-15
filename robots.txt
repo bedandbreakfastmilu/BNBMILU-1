@@ -1,0 +1,3 @@
+# Anteprima: sito fuori dai motori di ricerca fino al lancio.
+User-agent: *
+Disallow: /
